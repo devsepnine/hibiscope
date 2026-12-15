@@ -4,18 +4,23 @@
 
 HibiScope はデスクトップ向けの HTTP・HTTPS デバッグプロキシです。リクエストとレスポンスのヘッダーや本文を並べて確認し、内容を編集して再送できます。検査する権限のある通信だけを対象にしてください。
 
-**[0.1.0-beta.1 のダウンロードとリリースノート](https://github.com/devsepnine/hibiscope/releases/tag/v0.1.0-beta.1)**
+**[0.1.0-beta.2 · ダウンロードとリリースノート](https://github.com/devsepnine/hibiscope/releases/tag/v0.1.0-beta.2)**
 
 ## インストール
 
 ### macOS · Apple Silicon と Intel
 
+macOS 13 以降で Homebrew Cask を使うと、アプリケーションフォルダに HibiScope が追加され、システムプロキシ用のヘルパーが登録されます。インストールには管理者の承認が必要です。
+
+**Beta 1 の Formula をお使いの場合**は、キャプチャを停止してアプリを終了し、`brew uninstall --formula hibiscope` を実行してから Cask をインストールしてください。
+
 ```bash
-brew install devsepnine/brew/hibiscope
-hibiscope
+brew install --cask devsepnine/brew/hibiscope
 ```
 
-ターミナルで実行します。この版では管理者権限で動作するヘルパーをインストールしません。プロキシ設定の変更時に macOS が承認を求めることがあります。ベータ版は Apple の公証と Developer ID による署名を受けていません。
+手動でインストールする場合は、Mac に合ったパッケージを選んでください。 [Apple Silicon](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/HibiScope-arm64.pkg) · [Intel](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/HibiScope-x86_64.pkg)
+
+Spotlight で **HibiScope** を検索して起動し、**設定**でヘルパーの状態を確認してください。単体の実行ファイル `hibi_scope-macos-universal` にはヘルパーが含まれません。ベータ版は Developer ID による署名と Apple の公証を受けていません。
 
 ### Windows · x64
 
@@ -27,12 +32,20 @@ scoop install hibi/hibiscope
 hibiscope
 ```
 
+[Windows 用の実行ファイル](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibi_scope-windows-x64.exe)を直接ダウンロードすることもできます。
+
 ### Linux · x64
 
-- [Ubuntu 24.04](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.1/hibi_scope-ubuntu-24.04-x64)
-- [Fedora 45](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.1/hibi_scope-fedora-45-x64)
+アプリケーションメニューから **HibiScope** を起動するには、ディストリビューションに合ったインストーラを一つ選びます。インストールの前にファイルを検証してください。
 
-ディストリビューションに合うファイルをダウンロードし、使い続けるフォルダーに移動して `hibi_scope` に名前を変更します。そのフォルダーで以下を実行してください。2 番目のコマンドは自分のアプリメニューに登録する場合のみ必要です。
+| ディストリビューション | インストーラ | 単体の実行ファイル |
+| --- | --- | --- |
+| Ubuntu 24.04 | [.deb](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope_0.1.0-beta.2-1_ubuntu24.04_amd64.deb) · [.run](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope-ubuntu-24.04-x64.run) | [hibi_scope-ubuntu-24.04-x64](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibi_scope-ubuntu-24.04-x64) |
+| Fedora 45 | [.rpm](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope-0.1.0.beta.2-1.fc45.x86_64.rpm) · [.run](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope-fedora-45-x64.run) | [hibi_scope-fedora-45-x64](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibi_scope-fedora-45-x64) |
+
+`.run` を使う場合は `chmod u+x` で実行権限を付け、一般ユーザーとして実行してください。単体の実行ファイルは名前を変更する前に検証してください。
+
+インストールせずに使う場合は、単体の実行ファイルをダウンロードし、使い続けるフォルダーに移動して `hibi_scope` に名前を変更します。そのフォルダーで以下を実行してください。2 番目のコマンドは自分のアプリメニューに登録する場合のみ必要です。
 
 ```bash
 chmod u+x hibi_scope
@@ -55,13 +68,20 @@ chmod u+x hibi_scope
 
 ## 更新とファイルの検証
 
-アプリを終了してから、Homebrew では `brew update && brew upgrade hibiscope`、Scoop では `scoop update` に続けて `scoop update hibiscope` を実行します。Linux では[リリース一覧](https://github.com/devsepnine/hibiscope/releases)から新しいファイルを入手して置き換えます。アプリ内の更新確認は正式版のみが対象です。
+更新前にキャプチャを停止し、アプリを終了してください。Homebrew Cask では `brew update && brew upgrade --cask hibiscope`、Scoop では `scoop update` に続けて `scoop update hibiscope` を実行します。macOS でパッケージを手動でインストールした場合は、新しいパッケージでアプリとヘルパーを一緒に更新してください。 Linux では新しいパッケージをインストールするか、単体の実行ファイルを置き換えます。アプリ内の更新確認は正式版のみが対象です。
 
-手動でダウンロードする場合は [minisign.pub](minisign.pub) でマニフェストの署名を検証し、実行ファイルの SHA-256 を `assets` の該当する値と照合します。以下は Ubuntu に Minisign をインストールし、ファイルをすべて同じフォルダーに置いた例です。
+単体の実行ファイルと macOS インストーラには、同じリリースの [`hibiscope.json`](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope.json) と [`hibiscope.json.minisig`](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope.json.minisig) を使います。[minisign.pub](minisign.pub) で署名を検証し、ファイルの SHA-256 を `assets` の該当する値と照合してください。以下は Ubuntu 用の実行ファイルの例です。
 
 ```bash
 minisign -V -H -p minisign.pub -m hibiscope.json -x hibiscope.json.minisig
 sha256sum hibi_scope-ubuntu-24.04-x64
+```
+
+`.deb`、`.rpm`、`.run` の場合は、同じリリースの [`linux-SHA256SUMS`](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/linux-SHA256SUMS) と [`linux-SHA256SUMS.minisig`](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/linux-SHA256SUMS.minisig) をダウンロードしてください。ダウンロード先で次のコマンドを実行し、対象ファイルに `OK` と表示されることを確認します。
+
+```bash
+minisign -V -H -p minisign.pub -m linux-SHA256SUMS -x linux-SHA256SUMS.minisig
+sha256sum --check --ignore-missing linux-SHA256SUMS
 ```
 
 [サードパーティーに関する告知](THIRD-PARTY-NOTICES.txt) · [フォントライセンス](FONT-LICENSE.txt)
