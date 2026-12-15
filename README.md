@@ -10,6 +10,8 @@ HibiScope is a desktop HTTP and HTTPS debugging proxy. Capture a request, inspec
 
 ### macOS · Apple Silicon and Intel
 
+If you don’t have Homebrew, follow the [Homebrew installation instructions](https://brew.sh/) in Terminal. You can also skip the commands and install the `.pkg` below.
+
 On macOS 13 or later, the Homebrew Cask installs HibiScope in Applications and registers the system proxy helper. Approve the installation with an administrator account.
 
 **Upgrading from the Beta 1 Formula?** Stop capture, quit HibiScope and run `brew uninstall --formula hibiscope` before installing the Cask.
@@ -23,6 +25,8 @@ For a manual installation, choose the package for your Mac. [Apple Silicon](http
 Open **HibiScope** from Spotlight and check the helper status in **Settings**. The standalone `hibi_scope-macos-universal` executable does not include the helper. The beta has no Developer ID signature or Apple notarization.
 
 ### Windows · x64
+
+If you don’t have Scoop, open PowerShell as a regular user and follow the [Scoop installation instructions](https://scoop.sh/). You can also skip the commands and download the `.exe` below.
 
 Skip the first command if you already use the `hibi` bucket. After installation you can also launch **HibiScope** from Start. The executable has no Authenticode signature.
 

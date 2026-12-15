@@ -10,6 +10,8 @@ HibiScope는 데스크톱용 HTTP·HTTPS 디버깅 프록시입니다. 요청과
 
 ### macOS · Apple Silicon 및 Intel
 
+Homebrew가 없다면 터미널에서 [Homebrew 공식 안내](https://brew.sh/)에 따라 설치하세요. Homebrew 없이 설치하려면 명령을 건너뛰고 아래 `.pkg` 파일을 사용하세요.
+
 macOS 13 이상에서 Homebrew Cask를 설치하면 응용 프로그램 폴더에 HibiScope가 추가되고 시스템 프록시 헬퍼가 등록됩니다. 설치할 때 관리자 승인이 필요합니다.
 
 **Beta 1 Formula 사용자**는 캡처를 중지하고 앱을 종료한 뒤 `brew uninstall --formula hibiscope`를 실행하세요. 그다음 아래 명령으로 Cask를 설치하세요.
@@ -23,6 +25,8 @@ brew install --cask devsepnine/brew/hibiscope
 Spotlight에서 **HibiScope**를 검색해 실행하고 **설정**에서 헬퍼 설치 상태를 확인하세요. 단일 실행 파일 `hibi_scope-macos-universal`에는 헬퍼가 없습니다. 베타는 Developer ID 서명과 Apple 공증을 거치지 않았습니다.
 
 ### Windows · x64
+
+Scoop이 없다면 일반 사용자 권한으로 PowerShell을 열고 [Scoop 공식 안내](https://scoop.sh/)에 따라 설치하세요. Scoop 없이 실행하려면 명령을 건너뛰고 아래 `.exe` 파일을 내려받으세요.
 
 이미 `hibi` 버킷을 사용하면 첫 명령을 건너뛰세요. 설치 후 시작 메뉴에서도 **HibiScope**를 열 수 있습니다. 실행 파일에는 Authenticode 서명이 없습니다.
 

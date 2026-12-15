@@ -10,6 +10,8 @@ HibiScope はデスクトップ向けの HTTP・HTTPS デバッグプロキシ�
 
 ### macOS · Apple Silicon と Intel
 
+Homebrew がない場合は、ターミナルで [Homebrew の公式手順](https://brew.sh/)に従ってインストールしてください。Homebrew を使わない場合は、コマンドを省略して下の `.pkg` を使ってください。
+
 macOS 13 以降で Homebrew Cask を使うと、アプリケーションフォルダに HibiScope が追加され、システムプロキシ用のヘルパーが登録されます。インストールには管理者の承認が必要です。
 
 **Beta 1 の Formula をお使いの場合**は、キャプチャを停止してアプリを終了し、`brew uninstall --formula hibiscope` を実行してから Cask をインストールしてください。
@@ -23,6 +25,8 @@ brew install --cask devsepnine/brew/hibiscope
 Spotlight で **HibiScope** を検索して起動し、**設定**でヘルパーの状態を確認してください。単体の実行ファイル `hibi_scope-macos-universal` にはヘルパーが含まれません。ベータ版は Developer ID による署名と Apple の公証を受けていません。
 
 ### Windows · x64
+
+Scoop がない場合は、一般ユーザー権限で PowerShell を開き、[Scoop の公式手順](https://scoop.sh/)に従ってインストールしてください。Scoop を使わない場合は、コマンドを省略して下の `.exe` をダウンロードしてください。
 
 すでに `hibi` バケットを使っている場合は、最初のコマンドを省略してください。インストール後はスタートメニューからも **HibiScope** を起動できます。実行ファイルに Authenticode 署名はありません。
 
