@@ -4,22 +4,19 @@
 
 HibiScope is a desktop HTTP and HTTPS debugging proxy. Capture a request, inspect headers and bodies side by side, and replay it with edits. Use it only with traffic you are authorized to inspect.
 
-**[0.1.0-beta.2 · Downloads and release notes](https://github.com/devsepnine/hibiscope/releases/tag/v0.1.0-beta.2)**
+**[Latest release · Downloads and release notes](https://github.com/devsepnine/hibiscope/releases/latest)**
 
 ## Installation
 
+[macOS](#install-macos) · [Windows](#install-windows) · [Linux](#install-linux)
+
 Choose your operating system and follow **one** installation method. For commands, paste one line at a time, press Enter and wait for it to finish. Stop if you see an error.
+
+<a name="install-macos"></a>
 
 ### macOS · Apple Silicon and Intel
 
-1. Open **Apple menu → About This Mac**. Check that you have macOS 13 or later, then look for **Chip** or **Processor**.
-2. If you see **Apple M** followed by a number, download [HibiScope-arm64.pkg](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/HibiScope-arm64.pkg). If you see **Intel**, download [HibiScope-x86_64.pkg](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/HibiScope-x86_64.pkg).
-3. [Verify the file](#verify). In **Finder → Downloads**, double-click the .pkg file and follow the installer. An administrator must approve installation of the app and its system proxy helper.
-
-This beta has no Developer ID signature or Apple notarization. If macOS cannot verify the developer, check the [Apple guidance](https://support.apple.com/en-us/102445) before proceeding. If macOS reports malware or damage, stop.
-
-<details>
-<summary>Install with Homebrew instead</summary>
+#### Recommended · Install with Homebrew
 
 Press **Command + Space**, type **Terminal** and press Return. If needed, [install Homebrew](https://brew.sh/) first.
 
@@ -34,19 +31,28 @@ brew trust --cask devsepnine/brew/hibiscope
 brew install --cask devsepnine/brew/hibiscope
 ```
 
+<details>
+<summary>Without Homebrew · Download a .pkg file</summary>
+
+Open the [latest release](https://github.com/devsepnine/hibiscope/releases/latest) and expand **Assets** under the newest entry. Download all files from that same entry.
+
+1. Open **Apple menu → About This Mac**. Check that you have macOS 13 or later, then look for **Chip** or **Processor**.
+2. If you see **Apple M** followed by a number, download `HibiScope-arm64.pkg`. If you see **Intel**, download `HibiScope-x86_64.pkg`.
+3. [Verify the file](#verify). In **Finder → Downloads**, double-click the .pkg file and follow the installer. An administrator must approve installation of the app and its system proxy helper.
+
 </details>
+
+This beta has no Developer ID signature or Apple notarization. If macOS cannot verify the developer, check the [Apple guidance](https://support.apple.com/en-us/102445) before proceeding. If macOS reports malware or damage, stop.
 
 **Open the app** with **Command + Space**, search for **HibiScope** and press Return. Check the helper status in **Settings**. The standalone file `hibi_scope-macos-universal` omits the helper.
 
+<a name="install-windows"></a>
+
 ### Windows · x64
 
-1. Open **Settings → System → About**. Under **System type**, look for a 64-bit operating system and an x64-based processor.
-2. Download [hibi_scope-windows-x64.exe](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibi_scope-windows-x64.exe) and [verify it](#verify). Open **File Explorer → Downloads** and double-click the file. It runs directly. Keep the file to open the app again.
+#### Recommended · Install with Scoop
 
-This beta has no Authenticode signature. If SmartScreen warns you, check the download source and file verification results. If you are unsure or Windows detects a threat, do not run the file.
-
-<details>
-<summary>Install with Scoop for a Start menu shortcut</summary>
+Open **Settings → System → About**. Under **System type**, look for a 64-bit operating system and an x64-based processor.
 
 Search for **PowerShell** in Start and open it as a regular user. [Install Scoop](https://scoop.sh/) if needed. Adding a package source requires Git. If `git --version` shows a version, skip this installation command. If PowerShell says it cannot find `git`, run the command below.
 
@@ -67,27 +73,42 @@ scoop install hibi/hibiscope
 hibiscope
 ```
 
+<details>
+<summary>Without Scoop · Download and run the .exe file</summary>
+
+Open the [latest release](https://github.com/devsepnine/hibiscope/releases/latest) and expand **Assets** under the newest entry. Download all files from that same entry.
+
+Download `hibi_scope-windows-x64.exe` and [verify it](#verify). Open **File Explorer → Downloads** and double-click the file. It runs directly. Keep the file to open the app again.
+
 </details>
 
+This beta has no Authenticode signature. If SmartScreen warns you, check the download source and file verification results. If you are unsure or Windows detects a threat, do not run the file.
+
+<a name="install-linux"></a>
+
 ### Linux · x64
+
+Open the [latest release](https://github.com/devsepnine/hibiscope/releases/latest) and expand **Assets** under the newest entry. Download all files from that same entry.
 
 Check **Settings → About** for your distribution and version. Choose **.deb for Ubuntu** or **.rpm for Fedora**. [Verify the file](#verify), then right-click an empty area in its folder and choose **Open in Terminal**. Run only the command for your system.
 
 | Distribution | Installers | Standalone executable |
 | --- | --- | --- |
-| Ubuntu 24.04 | [.deb](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope_0.1.0-beta.2-1_ubuntu24.04_amd64.deb) · [.run](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope-ubuntu-24.04-x64.run) | [hibi_scope-ubuntu-24.04-x64](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibi_scope-ubuntu-24.04-x64) |
-| Fedora 45 | [.rpm](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope-0.1.0.beta.2-1.fc45.x86_64.rpm) · [.run](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope-fedora-45-x64.run) | [hibi_scope-fedora-45-x64](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibi_scope-fedora-45-x64) |
+| Ubuntu 24.04 | `.deb` · `hibiscope-ubuntu-24.04-x64.run` | `hibi_scope-ubuntu-24.04-x64` |
+| Fedora 45 | `.rpm` · `hibiscope-fedora-45-x64.run` | `hibi_scope-fedora-45-x64` |
+
+After verification, rename the downloaded `.deb` file to `hibiscope.deb` or the `.rpm` file to `hibiscope.rpm`. Keep the original filename until verification is complete.
 
 **Ubuntu 24.04**
 
 ```bash
-sudo apt install ./hibiscope_0.1.0-beta.2-1_ubuntu24.04_amd64.deb
+sudo apt install ./hibiscope.deb
 ```
 
 **Fedora 45**
 
 ```bash
-sudo dnf install ./hibiscope-0.1.0.beta.2-1.fc45.x86_64.rpm
+sudo dnf install ./hibiscope.rpm
 ```
 
 If prompted, type your password and press Enter. The terminal may show nothing as you type. Review the installation prompt and confirm. Search for **HibiScope** in the application menu.
@@ -141,6 +162,8 @@ Stop capture and quit before upgrading. For the Homebrew Cask, run `brew update 
 
 ### Verify a download
 
+Use the verification files from the same release as your download. If you downloaded an older version, open its entry in [Releases](https://github.com/devsepnine/hibiscope/releases).
+
 Use [Minisign](https://jedisct1.github.io/minisign/) to check the publisher’s signature on the file list. Install it first if needed. On Mac with Homebrew use `brew install minisign`. Save [minisign.pub](minisign.pub) using **Download raw file**. Keep the key, your download and the two files for your case below in one folder with their original names.
 
 In Windows File Explorer, type `powershell` in the folder’s address bar and press Enter. On Mac, open Terminal, type `cd` followed by a space, drag the folder into Terminal and press Return. On Linux, open a terminal in that folder.
@@ -149,7 +172,7 @@ Run `minisign -v` to check that the tool is available. If the command is missing
 
 #### macOS packages and standalone files for all systems
 
-[hibiscope.json](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope.json) · [hibiscope.json.minisig](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope.json.minisig)
+`hibiscope.json` · `hibiscope.json.minisig`
 
 ```bash
 minisign -V -H -p minisign.pub -m hibiscope.json -x hibiscope.json.minisig
@@ -168,7 +191,7 @@ After Minisign confirms the signature, run the command for your file. Open `hibi
 
 #### Linux · .deb, .rpm, .run
 
-[linux-SHA256SUMS](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/linux-SHA256SUMS) · [linux-SHA256SUMS.minisig](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/linux-SHA256SUMS.minisig)
+`linux-SHA256SUMS` · `linux-SHA256SUMS.minisig`
 
 Run the second command only if Minisign confirms the signature. Install only if your exact filename is followed by `OK`.
 
