@@ -4,7 +4,20 @@
 
 HibiScope is a desktop HTTP and HTTPS debugging proxy. Capture a request, inspect headers and bodies side by side, and replay it with edits. Use it only with traffic you are authorized to inspect.
 
-**[Latest release · Downloads and release notes](https://github.com/devsepnine/hibiscope/releases/latest)**
+**[Latest release · Downloads and release notes](https://github.com/devsepnine/hibiscope/releases)** · **[Web guide](https://devsepnine.github.io/hibiscope/#/en)**
+
+**[User guide](docs/en/README.md)** · [Capture the first request](docs/en/02-capture.md) · [Inspect HTTPS](docs/en/03-https.md) · [Change a JSON value](docs/en/06-rules.md) · [Replay and compare](docs/en/08-replay.md) · [Connect a phone to a Mac](docs/en/10-mobile.md) · [Connect an AI client](docs/en/11-mcp.md) · [Troubleshooting](docs/en/13-trouble.md)
+
+![Read the workspace](docs/images/overview.png)
+
+<details>
+<summary>Watch the example · Find a product, edit the price and compare</summary>
+
+![Change a JSON value](docs/images/walkthrough.gif)
+
+</details>
+
+These English screenshots use HibiScope 0.1.0-beta.4 with simulated traffic, device states and example addresses. Use a test server you control. Never share credentials or private keys.
 
 ## Installation
 
@@ -34,7 +47,7 @@ brew install --cask devsepnine/brew/hibiscope
 <details>
 <summary>Without Homebrew · Download a .pkg file</summary>
 
-Open the [latest release](https://github.com/devsepnine/hibiscope/releases/latest) and expand **Assets** under the newest entry. Download all files from that same entry.
+Open the [latest release](https://github.com/devsepnine/hibiscope/releases) and expand **Assets** under the newest entry. Download all files from that same entry.
 
 1. Open **Apple menu → About This Mac**. Check that you have macOS 13 or later, then look for **Chip** or **Processor**.
 2. If you see **Apple M** followed by a number, download `HibiScope-arm64.pkg`. If you see **Intel**, download `HibiScope-x86_64.pkg`.
@@ -76,7 +89,7 @@ hibiscope
 <details>
 <summary>Without Scoop · Download and run the .exe file</summary>
 
-Open the [latest release](https://github.com/devsepnine/hibiscope/releases/latest) and expand **Assets** under the newest entry. Download all files from that same entry.
+Open the [latest release](https://github.com/devsepnine/hibiscope/releases) and expand **Assets** under the newest entry. Download all files from that same entry.
 
 Download `hibi_scope-windows-x64.exe` and [verify it](#verify). Open **File Explorer → Downloads** and double-click the file. It runs directly. Keep the file to open the app again.
 
@@ -88,7 +101,7 @@ This beta has no Authenticode signature. If SmartScreen warns you, check the dow
 
 ### Linux · x64
 
-Open the [latest release](https://github.com/devsepnine/hibiscope/releases/latest) and expand **Assets** under the newest entry. Download all files from that same entry.
+Open the [latest release](https://github.com/devsepnine/hibiscope/releases) and expand **Assets** under the newest entry. Download all files from that same entry.
 
 Check **Settings → About** for your distribution and version. Choose **.deb for Ubuntu** or **.rpm for Fedora**. [Verify the file](#verify), then right-click an empty area in its folder and choose **Open in Terminal**. Run only the command for your system.
 

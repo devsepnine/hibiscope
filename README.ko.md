@@ -4,7 +4,20 @@
 
 HibiScope는 데스크톱용 HTTP·HTTPS 디버깅 프록시입니다. 요청과 응답의 헤더와 본문을 나란히 살펴보고, 요청을 편집해 다시 보낼 수 있습니다. 검사 권한이 있는 트래픽에만 사용하세요.
 
-**[최신 릴리스 · 다운로드와 릴리스 노트](https://github.com/devsepnine/hibiscope/releases/latest)**
+**[최신 릴리스 · 다운로드와 릴리스 노트](https://github.com/devsepnine/hibiscope/releases)** · **[웹 사용 설명서](https://devsepnine.github.io/hibiscope/#/ko)**
+
+**[사용 설명서](docs/ko/README.md)** · [첫 요청 캡처](docs/ko/02-capture.md) · [HTTPS 본문 검사](docs/ko/03-https.md) · [JSON 값 변경](docs/ko/06-rules.md) · [재전송과 비교](docs/ko/08-replay.md) · [Mac에 모바일 기기 연결](docs/ko/10-mobile.md) · [AI 클라이언트 연결](docs/ko/11-mcp.md) · [문제 해결](docs/ko/13-trouble.md)
+
+![요청과 응답 나란히 보기](docs/images/overview.png)
+
+<details>
+<summary>화면으로 따라 하기 · 상품 검색부터 가격 변경과 비교까지</summary>
+
+![JSON 값 변경](docs/images/walkthrough.gif)
+
+</details>
+
+영어 화면은 HibiScope 0.1.0-beta.4에서 예제 트래픽, 기기 상태와 가상 주소로 만들었습니다. 본인이 관리하는 테스트 서버를 사용하세요. 인증 정보와 개인 키를 공유하지 마세요.
 
 ## 설치
 
@@ -34,7 +47,7 @@ brew install --cask devsepnine/brew/hibiscope
 <details>
 <summary>Homebrew 없이 .pkg 파일로 설치하기</summary>
 
-[최신 릴리스](https://github.com/devsepnine/hibiscope/releases/latest)에서 맨 위 릴리스의 **Assets**를 펼치세요. 설치 파일과 검증 파일은 모두 같은 릴리스에서 받으세요.
+[최신 릴리스](https://github.com/devsepnine/hibiscope/releases)에서 맨 위 릴리스의 **Assets**를 펼치세요. 설치 파일과 검증 파일은 모두 같은 릴리스에서 받으세요.
 
 1. 화면 왼쪽 위 **Apple 메뉴 → 이 Mac에 관하여**를 여세요. macOS 13 이상인지 확인하고 **칩** 또는 **프로세서** 항목을 찾으세요.
 2. **Apple M** 뒤에 숫자가 보이면 `HibiScope-arm64.pkg`를, **Intel**이 보이면 `HibiScope-x86_64.pkg`를 받으세요.
@@ -76,7 +89,7 @@ hibiscope
 <details>
 <summary>Scoop 없이 .exe 파일로 실행하기</summary>
 
-[최신 릴리스](https://github.com/devsepnine/hibiscope/releases/latest)에서 맨 위 릴리스의 **Assets**를 펼치세요. 설치 파일과 검증 파일은 모두 같은 릴리스에서 받으세요.
+[최신 릴리스](https://github.com/devsepnine/hibiscope/releases)에서 맨 위 릴리스의 **Assets**를 펼치세요. 설치 파일과 검증 파일은 모두 같은 릴리스에서 받으세요.
 
 `hibi_scope-windows-x64.exe` 파일을 받고 [파일을 확인](#verify)하세요. **파일 탐색기 → 다운로드**에서 파일을 두 번 클릭하면 바로 실행됩니다. 다음에도 이 파일로 실행하므로 지우지 마세요.
 
@@ -88,7 +101,7 @@ hibiscope
 
 ### Linux · x64
 
-[최신 릴리스](https://github.com/devsepnine/hibiscope/releases/latest)에서 맨 위 릴리스의 **Assets**를 펼치세요. 설치 파일과 검증 파일은 모두 같은 릴리스에서 받으세요.
+[최신 릴리스](https://github.com/devsepnine/hibiscope/releases)에서 맨 위 릴리스의 **Assets**를 펼치세요. 설치 파일과 검증 파일은 모두 같은 릴리스에서 받으세요.
 
 **설정 → 정보**에서 운영체제와 버전을 확인하세요. **Ubuntu는 .deb**, **Fedora는 .rpm**을 받으세요. [파일을 확인](#verify)한 뒤 파일이 있는 폴더의 빈 곳을 마우스 오른쪽 버튼으로 클릭하고 **터미널에서 열기**를 선택하세요. 아래에서 내 운영체제에 맞는 명령 하나만 실행하세요.
 

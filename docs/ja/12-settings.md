@@ -1,0 +1,33 @@
+# 設定とプロファイル
+
+[English](../en/12-settings.md) · [한국어](../ko/12-settings.md) · [日本語](../ja/12-settings.md)
+
+言語とテーマを選び、バージョンを確認し、テストごとにルールを分けます。
+
+## 1. 言語とテーマを選ぶ
+
+**Settings → Appearance** で英語・韓国語・日本語またはシステム言語を選びます。テーマは Light、Dark、System から選べます。画像では英語と Dark を使用しています。
+
+![言語とテーマを選ぶ](../images/settings.png)
+
+## 2. 閉じる操作を設定する
+
+**Hide to tray** ではウィンドウを閉じてもキャプチャが続く場合があります。トレイの **Show HibiScope** で戻ります。macOS ではシステムがメニューバーの色を調整します。終了前に **Stop capture** を押します。
+
+![閉じる操作を設定する](../images/tray.png)
+
+## 3. 更新を確認する
+
+macOS パッケージ版は **Settings → Updates** で現在のバージョンを表示します。**Check for updates** は正式版だけを確認します。停止・終了後、パッケージまたは Homebrew でアプリとヘルパーを一緒に更新します。ベータ版は Releases で確認してください。
+
+![更新を確認する](../images/updates.png)
+
+## 4. 検証用プロファイルを作る
+
+**Rules → Profiles** に Checkout QA と入力し **New empty profile** を押します。切り替え前に編集を保存またはキャンセルします。ルールと有効状態は個別に保存され、ネットワークシミュレーションは共通です。
+
+![検証用プロファイルを作る](../images/new-profile.png)
+
+---
+
+[← AI クライアントを接続する](11-mcp.md) · [ユーザーガイド](README.md) · [トラブルシューティング →](13-trouble.md)

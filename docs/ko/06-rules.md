@@ -1,0 +1,45 @@
+# JSON 값 변경
+
+[English](../en/06-rules.md) · [한국어](../ko/06-rules.md) · [日本語](../ja/06-rules.md)
+
+테스트 클라이언트가 받는 가격을 24에서 19로 바꿉니다. 규칙을 만들기 전에 원본 요청을 비교 기준으로 지정해 두세요.
+
+## 1. JSON 트리 열기
+
+압축되지 않고 온전히 캡처된 64 KiB 미만의 테스트 JSON 응답을 고르세요. **Response → JSON Tree**에서 상품 객체를 펼칩니다.
+
+![JSON 트리 열기](../images/tree.png)
+
+## 2. 바꿀 항목 찾기
+
+price로 검색하고 현재 값이 24인지 확인합니다. 항목을 우클릭해 **Replace JSON field**를 선택합니다. 응답 쪽 필드를 골랐는지 확인하세요.
+
+![바꿀 항목 찾기](../images/tree-search.png)
+
+## 3. 새 가격 입력하기
+
+쿼리를 포함한 전체 URL과 JSON Pointer **/price**를 확인합니다. 숫자 형식을 유지하도록 따옴표 없이 **19**를 입력하세요. 상태 코드와 Content-Type은 그대로 두고 **Add rule**을 누릅니다.
+
+![새 가격 입력하기](../images/edit.png)
+
+## 4. 다시 요청하고 확인하기
+
+같은 GET을 다시 보내 **Response → Body**에서 19를 확인합니다. 24 그대로라면 활성 프로필, URL, 필드 경로, 압축 여부를 확인하세요. 규칙은 재시작 후에도 남으므로 실습 후 끄세요.
+
+![다시 요청하고 확인하기](../images/saved.png)
+
+## 5. 응답 전체 바꾸기
+
+전체 교체는 **Response → Edit response JSON**에서 합니다. 유효한 JSON을 입력하고 저장 전 상태 코드와 Content-Type을 확인하세요. 같은 URL에 겹치는 규칙은 먼저 끕니다.
+
+![응답 전체 바꾸기](../images/replace.png)
+
+## 6. 서버로 보내는 본문 바꾸기
+
+> **요청 JSON 규칙을 처음 저장하면 규칙 DB 형식이 바뀝니다. 기존 프로필과 규칙은 유지되지만 새 형식을 지원하지 않는 구버전에서는 이 DB를 열 수 없습니다. 구버전으로 돌아갈 계획이라면 저장 전에 규칙 DB를 백업하세요.** **Request → Edit request JSON**은 서버가 받는 데이터를 바꿉니다. 격리된 테스트 서버에서만 실습하세요. 장바구니 POST의 productId와 quantity를 확인한 뒤 규칙을 켜세요.
+
+![서버로 보내는 본문 바꾸기](../images/request-json.png)
+
+---
+
+[← 검색과 필터](05-filters.md) · [사용 설명서](README.md) · [브레이크포인트와 로컬 파일 →](07-breakpoints.md)

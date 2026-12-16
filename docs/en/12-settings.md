@@ -1,0 +1,33 @@
+# Settings and profiles
+
+[English](../en/12-settings.md) · [한국어](../ko/12-settings.md) · [日本語](../ja/12-settings.md)
+
+Choose the interface language and theme, check your version and keep test rules separate.
+
+## 1. Set your workspace
+
+Go to **Settings → Appearance**. Select English, 한국어 or 日本語, or use System. Choose Light, Dark or System for the theme. The screenshots use English and Dark.
+
+![Set your workspace](../images/settings.png)
+
+## 2. Decide what closing does
+
+With **Hide to tray**, closing the window can leave capture running. Choose **Show HibiScope** from the tray to return. On macOS the system tints the menu bar symbol. Use **Stop capture** before quitting.
+
+![Decide what closing does](../images/tray.png)
+
+## 3. Check for a newer version
+
+In the macOS package, **Settings → Updates** shows the installed version. Choose **Check for updates** to check stable releases. To upgrade, stop capture, quit and update the app and helper together with the package or Homebrew. Check Releases directly for betas.
+
+![Check for a newer version](../images/updates.png)
+
+## 4. Separate test scenarios
+
+Open **Rules → Profiles**, enter Checkout QA and select **New empty profile**. Save or cancel pending edits before switching. Rules and enabled states persist per profile. Network simulation is shared.
+
+![Separate test scenarios](../images/new-profile.png)
+
+---
+
+[← Connect an AI client](11-mcp.md) · [User guide](README.md) · [Troubleshooting →](13-trouble.md)

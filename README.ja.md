@@ -4,7 +4,20 @@
 
 HibiScope はデスクトップ向けの HTTP・HTTPS デバッグプロキシです。リクエストとレスポンスのヘッダーや本文を並べて確認し、内容を編集して再送できます。検査する権限のある通信だけを対象にしてください。
 
-**[最新リリース · ダウンロードとリリースノート](https://github.com/devsepnine/hibiscope/releases/latest)**
+**[最新リリース · ダウンロードとリリースノート](https://github.com/devsepnine/hibiscope/releases)** · **[ウェブガイド](https://devsepnine.github.io/hibiscope/#/ja)**
+
+**[ユーザーガイド](docs/ja/README.md)** · [最初のリクエストを記録する](docs/ja/02-capture.md) · [HTTPS の本文を確認する](docs/ja/03-https.md) · [JSON の値を変更する](docs/ja/06-rules.md) · [再送と比較](docs/ja/08-replay.md) · [Mac にスマートフォンを接続する](docs/ja/10-mobile.md) · [AI クライアントを接続する](docs/ja/11-mcp.md) · [トラブルシューティング](docs/ja/13-trouble.md)
+
+![送信と受信を見比べる](docs/images/overview.png)
+
+<details>
+<summary>操作例を見る · 商品検索から価格の変更と比較まで</summary>
+
+![JSON の値を変更する](docs/images/walkthrough.gif)
+
+</details>
+
+英語の画面例は HibiScope 0.1.0-beta.4 で架空の通信、端末の状態、アドレスを使って作成しました。自分で管理する検証サーバーを使い、認証情報と秘密鍵は共有しないでください。
 
 ## インストール
 
@@ -34,7 +47,7 @@ brew install --cask devsepnine/brew/hibiscope
 <details>
 <summary>Homebrew を使わずに .pkg でインストール</summary>
 
-[最新リリース](https://github.com/devsepnine/hibiscope/releases/latest)を開き、一番上のリリースの **Assets** を展開します。インストール用と検証用のファイルは同じリリースからダウンロードしてください。
+[最新リリース](https://github.com/devsepnine/hibiscope/releases)を開き、一番上のリリースの **Assets** を展開します。インストール用と検証用のファイルは同じリリースからダウンロードしてください。
 
 1. 画面左上の **Apple メニュー → この Mac について** を開きます。macOS 13 以降であることを確認し、**チップ** または **プロセッサ** を探します。
 2. **Apple M** の後に数字がある場合は `HibiScope-arm64.pkg`、**Intel** と表示される場合は `HibiScope-x86_64.pkg` をダウンロードします。
@@ -76,7 +89,7 @@ hibiscope
 <details>
 <summary>Scoop を使わずに .exe をダウンロードして実行</summary>
 
-[最新リリース](https://github.com/devsepnine/hibiscope/releases/latest)を開き、一番上のリリースの **Assets** を展開します。インストール用と検証用のファイルは同じリリースからダウンロードしてください。
+[最新リリース](https://github.com/devsepnine/hibiscope/releases)を開き、一番上のリリースの **Assets** を展開します。インストール用と検証用のファイルは同じリリースからダウンロードしてください。
 
 `hibi_scope-windows-x64.exe` をダウンロードし、[ファイルを確認](#verify)します。**エクスプローラー → ダウンロード** でファイルをダブルクリックすると起動します。次回もこのファイルを使うので削除しないでください。
 
@@ -88,7 +101,7 @@ hibiscope
 
 ### Linux · x64
 
-[最新リリース](https://github.com/devsepnine/hibiscope/releases/latest)を開き、一番上のリリースの **Assets** を展開します。インストール用と検証用のファイルは同じリリースからダウンロードしてください。
+[最新リリース](https://github.com/devsepnine/hibiscope/releases)を開き、一番上のリリースの **Assets** を展開します。インストール用と検証用のファイルは同じリリースからダウンロードしてください。
 
 **設定 → 情報** で OS とバージョンを確認します。**Ubuntu は .deb**、**Fedora は .rpm** をダウンロードします。[ファイルを確認](#verify)したら、ファイルのあるフォルダーの空白部分を右クリックし、**端末で開く** を選びます。お使いの OS に合うコマンドだけを実行してください。
 
