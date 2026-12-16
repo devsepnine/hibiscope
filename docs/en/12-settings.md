@@ -18,24 +18,29 @@ With **Hide to tray**, closing the window can leave capture running. Choose **Sh
 
 ## 3. Check for a newer version · Upgrade
 
-Check your version in **Settings → Updates**. **Check for updates** covers stable releases only. See Releases for betas. Stop capture and quit HibiScope before upgrading.\
-**macOS · Homebrew** · In Terminal, refresh Homebrew’s package information, then upgrade the HibiScope cask.
+Open **Settings → Updates** to see your installed version. On a beta, **Check for updates** looks for newer signed betas and stable releases. Stable builds check only stable releases. Linux DEB and RPM packages skip in-app checks. Get the new package from GitHub Releases.\
+**macOS · Homebrew** · Stop capture and quit HibiScope. Check the cask version in Terminal.
 ```bash
 brew update
+brew info --cask hibiscope
+```
+Run the next command only if the cask version matches the version shown in the update notice. If they differ, get the .pkg for the advertised version from GitHub Releases.
+```bash
 brew upgrade --cask hibiscope
 ```
-**Windows · Scoop** · In a non-admin PowerShell window, update Scoop and its buckets, then upgrade HibiScope.
+**Windows · Scoop** · Stop capture and quit HibiScope before upgrading. In a non-admin PowerShell window, update Scoop and its buckets, then upgrade HibiScope.
 ```powershell
 scoop update
 scoop update hibiscope
 ```
-For a manual macOS installation, run the new .pkg to update both the app and helper.
+The macOS installer edition shows the new version and installation instructions. If you installed manually, download the .pkg for your Mac from GitHub Releases to update the app and helper together.\
+For a standalone executable, use **Update now**. Save any captures you need before restarting, as restarting clears the capture history.
 
 ![Check for a newer version](../images/updates.png)
 
 ## 4. Separate test scenarios
 
-Open **Rules → Profiles**, enter Checkout QA and select **New empty profile**. Save or cancel pending edits before switching. Rules and enabled states persist per profile. Network simulation is shared. HibiScope encrypts rule URLs, file paths, Content-Type, JSON Pointers and replacement values. Profile names and enabled states remain readable. Protect old JSON files and backups separately. The rule key and MCP token use separate entries in macOS Keychain, Windows Credential Manager or Linux Secret Service. If locked, unlock the store and reopen HibiScope. **Without the key, the database alone cannot restore rules.**
+Open **Rules → Profiles**, enter Checkout QA and select **New empty profile**. Save or cancel pending edits before switching. Rules and enabled states persist per profile. Network simulation is shared. HibiScope encrypts rule URLs, file paths, Content-Type, JSON Pointers and replacement values. Profile names and enabled states remain readable. Protect backup files separately. The rule key and MCP token use separate entries in macOS Keychain, Windows Credential Manager or Linux Secret Service. If locked, unlock the store and reopen HibiScope. **Without the key, the database alone cannot restore rules.**
 
 ![Separate test scenarios](../images/new-profile.png)
 

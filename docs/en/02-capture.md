@@ -18,7 +18,7 @@ Open your test page in a browser using the system proxy. A reused connection may
 
 ## 3. Read the workspace
 
-Select a row. **Request** is on the left and **Response** is on the right. Drag the dividers to resize the panels. The example shows an inspected HTTPS response. Follow the next chapter if you only see a tunnel.
+Select a row. **Request** is on the left and **Response** is on the right. Drag the dividers to resize the panels. The example shows an inspected HTTPS response. Follow the next chapter if you only see a tunnel. Drag the right edge of the **URL** column to see more of a long address. On macOS, drag just inside either side of the window to adjust its width.
 
 ![Read the workspace](../images/overview.png)
 

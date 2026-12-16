@@ -10,10 +10,6 @@ HibiScope는 데스크톱용 HTTP·HTTPS 디버깅 프록시입니다. 요청과
 
 **업그레이드** · [Homebrew](#upgrade-homebrew) · [Scoop](#upgrade-scoop)
 
-> **베타 5를 처음 실행하기 전에** 구버전으로 돌아갈 가능성이 있다면 앱을 종료하고 **debug-rules.sqlite3**를 안전한 곳에 복사하세요. 기존 규칙이 있으면 처음 열 때, 없으면 처음 저장할 때 DB가 형식 3으로 바뀝니다. 구버전에서는 변환된 DB를 열 수 없습니다.
-
-macOS `~/Library/Application Support/hibi-proxy/` · Windows `%LOCALAPPDATA%\hibi-proxy\` · Linux `$XDG_CONFIG_HOME/hibi-proxy/` 기본값 `~/.config/hibi-proxy/`
-
 **[사용 설명서](docs/ko/README.md)** · [첫 요청 캡처](docs/ko/02-capture.md) · [HTTPS 본문 검사](docs/ko/03-https.md) · [JSON 값 변경](docs/ko/06-rules.md) · [재전송과 비교](docs/ko/08-replay.md) · [Mac에 모바일 기기 연결](docs/ko/10-mobile.md) · [AI 클라이언트 연결](docs/ko/11-mcp.md) · [문제 해결](docs/ko/13-trouble.md)
 
 ![요청과 응답 나란히 보기](docs/images/overview.png)
@@ -25,7 +21,7 @@ macOS `~/Library/Application Support/hibi-proxy/` · Windows `%LOCALAPPDATA%\hib
 
 </details>
 
-영어 화면은 HibiScope 0.1.0-beta.4와 0.1.0-beta.5에서 예제 트래픽, 기기 상태와 가상 주소로 만들었습니다. 본인이 관리하는 테스트 서버를 사용하세요. 인증 정보와 개인 키를 공유하지 마세요.
+영어 화면은 예제 트래픽, 기기 상태와 가상 주소로 만들었습니다. 본인이 관리하는 테스트 서버를 사용하세요. 인증 정보와 개인 키를 공유하지 마세요.
 
 ## 설치
 
@@ -56,10 +52,16 @@ brew install --cask devsepnine/brew/hibiscope
 
 #### Homebrew · 업그레이드
 
-업그레이드 전에 캡처를 중지하고 HibiScope를 완전히 종료하세요. 터미널에서 먼저 Homebrew의 패키지 정보를 갱신하고 HibiScope Cask를 업그레이드하세요.
+캡처를 중지하고 HibiScope를 완전히 종료하세요. 터미널에서 Cask 버전을 확인하세요.
 
 ```bash
 brew update
+brew info --cask hibiscope
+```
+
+앱에서 안내한 버전과 일치할 때만 다음 명령을 실행하세요. 버전이 다르면 GitHub Releases에서 안내된 버전의 .pkg를 받으세요.
+
+```bash
 brew upgrade --cask hibiscope
 ```
 
@@ -195,13 +197,13 @@ chmod u+x hibi_scope
 
 password나 accessToken 같은 필드명이 있으면 확인 창이 뜹니다. 이름만 검사하므로 값도 직접 확인하세요. **Cancel**은 편집기로 돌아갑니다. **Use this session only**를 선택하면 프로필을 바꾸거나 앱을 종료할 때 변경이 사라지고 저장된 원본은 유지됩니다. 다시 실행해도 남기려면 **Save anyway**를 선택하세요.
 
-규칙의 URL, 파일 경로, Content-Type, JSON Pointer와 치환 값은 암호화됩니다. 프로필 이름과 사용 여부는 암호화되지 않습니다. 기존 JSON 파일과 백업은 따로 보호하세요. 규칙 키와 MCP 토큰은 macOS 키체인, Windows 자격 증명 관리자 또는 Linux Secret Service에 별도로 보관합니다. 저장소가 잠겨 있으면 잠금을 풀고 앱을 다시 여세요. **키를 잃으면 DB만으로는 규칙을 복구할 수 없습니다.**
+규칙의 URL, 파일 경로, Content-Type, JSON Pointer와 치환 값은 암호화됩니다. 프로필 이름과 사용 여부는 암호화되지 않습니다. 백업 파일은 따로 보호하세요. 규칙 키와 MCP 토큰은 macOS 키체인, Windows 자격 증명 관리자 또는 Linux Secret Service에 별도로 보관합니다. 저장소가 잠겨 있으면 잠금을 풀고 앱을 다시 여세요. **키를 잃으면 DB만으로는 규칙을 복구할 수 없습니다.**
 
 ## AI 클라이언트 연결하기
 
 **Settings → AI (MCP) → Enable local MCP server**를 켜세요. 서버는 앱을 열 때마다 꺼져 있습니다. 켜면 읽기 전용으로 시작합니다. **Allow all connected clients**를 켜면 모든 연결 클라이언트가 캡처를 제어하고 저장된 규칙을 편집할 수 있습니다. 서버를 다시 켜거나 토큰을 재발급하면 읽기 전용으로 돌아갑니다. **127.0.0.1:9901**
 
-기존 mcp.token 파일을 쓰던 클라이언트는 다시 등록하세요. **AI connection guide**에서 사용할 클라이언트를 선택하세요. Claude Code는 프로젝트 폴더에서 진행하세요. 기존 로컬 등록을 교체할 때만 먼저 **claude mcp remove --scope local hibiscope**를 실행하세요.
+**AI connection guide**에서 사용할 클라이언트를 선택하세요. Claude Code는 프로젝트 폴더에서 진행하세요. 기존 로컬 등록을 교체할 때만 먼저 **claude mcp remove --scope local hibiscope**를 실행하세요.
 
 **Copy registration command**로 복사한 명령을 Bash나 Zsh에서 실행하세요. Windows에서는 PowerShell을 사용하세요. 명령에는 토큰이 없습니다. 터미널에 **HibiScope token**이 표시되면 **Copy token**을 눌러 붙여넣고 Enter를 누르세요. 입력값은 보이지 않습니다.
 
@@ -211,7 +213,11 @@ password나 accessToken 같은 필드명이 있으면 확인 창이 뜹니다. �
 
 업그레이드 전에 캡처를 중지하고 HibiScope를 완전히 종료하세요. [Homebrew](#upgrade-homebrew) · [Scoop](#upgrade-scoop)
 
-macOS에서 패키지로 직접 설치했다면 새 패키지를 실행해 앱과 헬퍼를 함께 업데이트하세요. Linux에서는 새 패키지를 설치하거나 단일 실행 파일을 교체하세요. 앱 내 업데이트 확인은 정식 버전만 조회합니다.
+**Settings → Updates**에서 설치 버전을 확인하세요. 베타판은 **Check for updates**로 서명된 새 베타와 정식판을 확인합니다. 정식판은 정식 릴리스만 확인합니다. Linux DEB·RPM 설치판은 앱에서 조회하지 않으므로 GitHub Releases에서 새 패키지를 받으세요.
+
+macOS 설치판은 새 버전과 설치 방법을 안내합니다. 직접 설치했다면 GitHub Releases에서 Mac에 맞는 .pkg를 받아 앱과 헬퍼를 함께 업데이트하세요.
+
+단일 실행 파일은 **Update now**로 업데이트할 수 있습니다. 앱이 다시 시작되면 캡처 기록이 사라지므로 필요한 기록을 먼저 저장하세요.
 
 <a name="verify"></a>
 

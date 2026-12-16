@@ -18,24 +18,29 @@
 
 ## 3. 更新を確認する · アップグレード
 
-**Settings → Updates** で現在のバージョンを確認します。**Check for updates** の対象は正式版のみです。ベータ版は Releases で確認してください。 更新前にキャプチャを停止し、HibiScope を終了してください。\
-**macOS · Homebrew** · ターミナルで Homebrew のパッケージ情報を更新してから HibiScope Cask を更新します。
+**Settings → Updates** で現在のバージョンを確認します。ベータ版の **Check for updates** では署名済みの新しいベータ版と正式版を確認できます。正式版では正式リリースのみを確認します。Linux の DEB・RPM 版はアプリ内で更新を確認しないため、GitHub Releases から新しいパッケージを取得してください。\
+**macOS · Homebrew** · キャプチャを停止し、HibiScope を終了します。ターミナルで Cask のバージョンを確認します。
 ```bash
 brew update
+brew info --cask hibiscope
+```
+更新通知と同じバージョンの場合のみ次のコマンドを実行します。異なる場合は GitHub Releases から通知されたバージョンの .pkg を取得してください。
+```bash
 brew upgrade --cask hibiscope
 ```
-**Windows · Scoop** · 通常権限の PowerShell で Scoop とバケットを更新してから HibiScope を更新します。
+**Windows · Scoop** · 更新前にキャプチャを停止し、HibiScope を終了してください。 通常権限の PowerShell で Scoop とバケットを更新してから HibiScope を更新します。
 ```powershell
 scoop update
 scoop update hibiscope
 ```
-macOS に手動でインストールした場合は新しい .pkg でアプリとヘルパーを一緒に更新します。
+macOS のインストーラー版では新しいバージョンとインストール方法が表示されます。手動でインストールした場合は GitHub Releases からお使いの Mac 用の .pkg を取得し、アプリとヘルパーを一緒に更新します。\
+単体の実行ファイルは **Update now** で更新できます。再起動するとキャプチャ履歴が消えるため、必要な記録を先に保存してください。
 
 ![更新を確認する](../images/updates.png)
 
 ## 4. 検証用プロファイルを作る
 
-**Rules → Profiles** に Checkout QA と入力し **New empty profile** を押します。切り替え前に編集を保存またはキャンセルします。ルールと有効状態は個別に保存され、ネットワークシミュレーションは共通です。 ルールの URL、ファイルパス、Content-Type、JSON Pointer、置換値は暗号化されます。プロファイル名と有効状態は平文です。以前の JSON ファイルとバックアップは個別に保護してください。ルールの鍵と MCP トークンは macOS キーチェーン、Windows 資格情報マネージャー、Linux Secret Service に別々に保存します。ロックを解除してからアプリを開き直してください。**鍵を失うとデータベースだけでは復元できません。**
+**Rules → Profiles** に Checkout QA と入力し **New empty profile** を押します。切り替え前に編集を保存またはキャンセルします。ルールと有効状態は個別に保存され、ネットワークシミュレーションは共通です。 ルールの URL、ファイルパス、Content-Type、JSON Pointer、置換値は暗号化されます。プロファイル名と有効状態は平文です。バックアップは個別に保護してください。ルールの鍵と MCP トークンは macOS キーチェーン、Windows 資格情報マネージャー、Linux Secret Service に別々に保存します。ロックを解除してからアプリを開き直してください。**鍵を失うとデータベースだけでは復元できません。**
 
 ![検証用プロファイルを作る](../images/new-profile.png)
 

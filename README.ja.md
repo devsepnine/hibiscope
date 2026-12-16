@@ -10,10 +10,6 @@ HibiScope はデスクトップ向けの HTTP・HTTPS デバッグプロキシ�
 
 **更新** · [Homebrew](#upgrade-homebrew) · [Scoop](#upgrade-scoop)
 
-> **ベータ 5 の初回起動前に**、旧版に戻す可能性がある場合はアプリを終了し、**debug-rules.sqlite3** を安全な場所にコピーしてください。既存のルールがあれば初めて開くときに、なければ初回保存時に形式 3 に移行します。旧版では移行後のデータベースを開けません。
-
-macOS `~/Library/Application Support/hibi-proxy/` · Windows `%LOCALAPPDATA%\hibi-proxy\` · Linux `$XDG_CONFIG_HOME/hibi-proxy/` 既定値 `~/.config/hibi-proxy/`
-
 **[ユーザーガイド](docs/ja/README.md)** · [最初のリクエストを記録する](docs/ja/02-capture.md) · [HTTPS の本文を確認する](docs/ja/03-https.md) · [JSON の値を変更する](docs/ja/06-rules.md) · [再送と比較](docs/ja/08-replay.md) · [Mac にスマートフォンを接続する](docs/ja/10-mobile.md) · [AI クライアントを接続する](docs/ja/11-mcp.md) · [トラブルシューティング](docs/ja/13-trouble.md)
 
 ![送信と受信を見比べる](docs/images/overview.png)
@@ -25,7 +21,7 @@ macOS `~/Library/Application Support/hibi-proxy/` · Windows `%LOCALAPPDATA%\hib
 
 </details>
 
-英語の画面例は HibiScope 0.1.0-beta.4 と 0.1.0-beta.5 で架空の通信、端末の状態、アドレスを使って作成しました。自分で管理する検証サーバーを使い、認証情報と秘密鍵は共有しないでください。
+英語の画面例は架空の通信、端末の状態、アドレスを使って作成しました。自分で管理する検証サーバーを使い、認証情報と秘密鍵は共有しないでください。
 
 ## インストール
 
@@ -56,10 +52,16 @@ brew install --cask devsepnine/brew/hibiscope
 
 #### Homebrew · アップグレード
 
-更新前にキャプチャを停止し、HibiScope を終了してください。 ターミナルで Homebrew のパッケージ情報を更新してから HibiScope Cask を更新します。
+キャプチャを停止し、HibiScope を終了します。ターミナルで Cask のバージョンを確認します。
 
 ```bash
 brew update
+brew info --cask hibiscope
+```
+
+更新通知と同じバージョンの場合のみ次のコマンドを実行します。異なる場合は GitHub Releases から通知されたバージョンの .pkg を取得してください。
+
+```bash
 brew upgrade --cask hibiscope
 ```
 
@@ -195,13 +197,13 @@ chmod u+x hibi_scope
 
 password や accessToken などの項目名を検出すると確認画面が開きます。検査対象は名前だけなので値も確認してください。**Cancel** で編集に戻ります。**Use this session only** ではプロファイルの切り替え時や終了時に変更を破棄し、保存済みの元のルールを保持します。再起動後も残すには **Save anyway** を選びます。
 
-ルールの URL、ファイルパス、Content-Type、JSON Pointer、置換値は暗号化されます。プロファイル名と有効状態は平文です。以前の JSON ファイルとバックアップは個別に保護してください。ルールの鍵と MCP トークンは macOS キーチェーン、Windows 資格情報マネージャー、Linux Secret Service に別々に保存します。ロックを解除してからアプリを開き直してください。**鍵を失うとデータベースだけでは復元できません。**
+ルールの URL、ファイルパス、Content-Type、JSON Pointer、置換値は暗号化されます。プロファイル名と有効状態は平文です。バックアップは個別に保護してください。ルールの鍵と MCP トークンは macOS キーチェーン、Windows 資格情報マネージャー、Linux Secret Service に別々に保存します。ロックを解除してからアプリを開き直してください。**鍵を失うとデータベースだけでは復元できません。**
 
 ## AI クライアントを接続する
 
 **Settings → AI (MCP) → Enable local MCP server** をオンにします。アプリ起動時は毎回オフです。接続時は読み取り専用です。**Allow all connected clients** をオンにすると、すべての接続クライアントがキャプチャを操作し、保存済みルールを編集できます。サーバーの再起動やトークンの再発行で読み取り専用に戻ります。 **127.0.0.1:9901**
 
-旧 mcp.token ファイルを使っていたクライアントは再登録してください。**AI connection guide** でクライアントを選びます。 Claude Code ではプロジェクトフォルダで作業します。既存のローカル登録を置き換える場合だけ、先に **claude mcp remove --scope local hibiscope** を実行します。
+**AI connection guide** でクライアントを選びます。 Claude Code ではプロジェクトフォルダで作業します。既存のローカル登録を置き換える場合だけ、先に **claude mcp remove --scope local hibiscope** を実行します。
 
 **Copy registration command** でコピーしたコマンドを Bash または Zsh、Windows では PowerShell で実行します。コマンドにトークンは含まれません。端末に **HibiScope token** と表示されたら **Copy token** でコピーし、貼り付けて Enter を押します。入力内容は表示されません。
 
@@ -211,7 +213,11 @@ password や accessToken などの項目名を検出すると確認画面が開�
 
 更新前にキャプチャを停止し、HibiScope を終了してください。 [Homebrew](#upgrade-homebrew) · [Scoop](#upgrade-scoop)
 
-macOS でパッケージを手動でインストールした場合は、新しいパッケージでアプリとヘルパーを一緒に更新してください。 Linux では新しいパッケージをインストールするか、単体の実行ファイルを置き換えます。アプリ内の更新確認は正式版のみが対象です。
+**Settings → Updates** で現在のバージョンを確認します。ベータ版の **Check for updates** では署名済みの新しいベータ版と正式版を確認できます。正式版では正式リリースのみを確認します。Linux の DEB・RPM 版はアプリ内で更新を確認しないため、GitHub Releases から新しいパッケージを取得してください。
+
+macOS のインストーラー版では新しいバージョンとインストール方法が表示されます。手動でインストールした場合は GitHub Releases からお使いの Mac 用の .pkg を取得し、アプリとヘルパーを一緒に更新します。
+
+単体の実行ファイルは **Update now** で更新できます。再起動するとキャプチャ履歴が消えるため、必要な記録を先に保存してください。
 
 <a name="verify"></a>
 

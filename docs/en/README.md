@@ -2,7 +2,7 @@
 
 [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md)
 
-These English screenshots use HibiScope 0.1.0-beta.4 and 0.1.0-beta.5 with simulated traffic, device states and example addresses. Use a test server you control. Never share credentials or private keys.
+These English screenshots use simulated traffic, device states and example addresses. Use a test server you control. Never share credentials or private keys.
 
 **[macOS · Homebrew · Recommended](../../README.md#install-macos)** · **[Windows · Scoop · Recommended](../../README.md#install-windows)** · [Linux](../../README.md#install-linux) · [Install and verify your download](../../README.md#verify)
 

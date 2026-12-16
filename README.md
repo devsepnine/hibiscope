@@ -10,10 +10,6 @@ HibiScope is a desktop HTTP and HTTPS debugging proxy. Capture a request, inspec
 
 **Upgrade** · [Homebrew](#upgrade-homebrew) · [Scoop](#upgrade-scoop)
 
-> **Before launching beta 5 for the first time**, quit HibiScope and copy **debug-rules.sqlite3** to a secure location if you might downgrade. HibiScope converts existing rules to format 3 on first open, or on first save if there are no rules. Older versions cannot open the converted database.
-
-macOS `~/Library/Application Support/hibi-proxy/` · Windows `%LOCALAPPDATA%\hibi-proxy\` · Linux `$XDG_CONFIG_HOME/hibi-proxy/` default `~/.config/hibi-proxy/`
-
 **[User guide](docs/en/README.md)** · [Capture the first request](docs/en/02-capture.md) · [Inspect HTTPS](docs/en/03-https.md) · [Change a JSON value](docs/en/06-rules.md) · [Replay and compare](docs/en/08-replay.md) · [Connect a phone to a Mac](docs/en/10-mobile.md) · [Connect an AI client](docs/en/11-mcp.md) · [Troubleshooting](docs/en/13-trouble.md)
 
 ![Read the workspace](docs/images/overview.png)
@@ -25,7 +21,7 @@ macOS `~/Library/Application Support/hibi-proxy/` · Windows `%LOCALAPPDATA%\hib
 
 </details>
 
-These English screenshots use HibiScope 0.1.0-beta.4 and 0.1.0-beta.5 with simulated traffic, device states and example addresses. Use a test server you control. Never share credentials or private keys.
+These English screenshots use simulated traffic, device states and example addresses. Use a test server you control. Never share credentials or private keys.
 
 ## Installation
 
@@ -56,10 +52,16 @@ brew install --cask devsepnine/brew/hibiscope
 
 #### Homebrew · Upgrade
 
-Stop capture and quit HibiScope before upgrading. In Terminal, refresh Homebrew’s package information, then upgrade the HibiScope cask.
+Stop capture and quit HibiScope. Check the cask version in Terminal.
 
 ```bash
 brew update
+brew info --cask hibiscope
+```
+
+Run the next command only if the cask version matches the version shown in the update notice. If they differ, get the .pkg for the advertised version from GitHub Releases.
+
+```bash
 brew upgrade --cask hibiscope
 ```
 
@@ -195,13 +197,13 @@ chmod u+x hibi_scope
 
 Field names like password or accessToken trigger a warning. Check values yourself because detection uses names only. **Cancel** returns to the editor. **Use this session only** discards changes when you switch profiles or quit, preserving the saved original. Choose **Save anyway** to keep changes after restart.
 
-HibiScope encrypts rule URLs, file paths, Content-Type, JSON Pointers and replacement values. Profile names and enabled states remain readable. Protect old JSON files and backups separately. The rule key and MCP token use separate entries in macOS Keychain, Windows Credential Manager or Linux Secret Service. If locked, unlock the store and reopen HibiScope. **Without the key, the database alone cannot restore rules.**
+HibiScope encrypts rule URLs, file paths, Content-Type, JSON Pointers and replacement values. Profile names and enabled states remain readable. Protect backup files separately. The rule key and MCP token use separate entries in macOS Keychain, Windows Credential Manager or Linux Secret Service. If locked, unlock the store and reopen HibiScope. **Without the key, the database alone cannot restore rules.**
 
 ## Connect an AI client
 
 Turn on **Settings → AI (MCP) → Enable local MCP server**. The server starts disabled at each app launch. Access starts read-only. **Allow all connected clients** lets every connected client control capture and edit saved rules. Restarting the server or regenerating the token restores read-only access. **127.0.0.1:9901**
 
-Re-register clients that used the old mcp.token file. Choose your client in **AI connection guide**. For Claude Code, work in the project folder. Only when replacing an existing local registration, first run **claude mcp remove --scope local hibiscope**.
+**AI connection guide**. For Claude Code, work in the project folder. Only when replacing an existing local registration, first run **claude mcp remove --scope local hibiscope**.
 
 Run the command from **Copy registration command** in Bash or Zsh, or PowerShell on Windows. The command contains no token. At the **HibiScope token** prompt, select **Copy token**, paste it into the terminal and press Enter. Input stays hidden.
 
@@ -211,7 +213,11 @@ Client settings store the token in plain text. Clear clipboard history and keep 
 
 Stop capture and quit HibiScope before upgrading. [Homebrew](#upgrade-homebrew) · [Scoop](#upgrade-scoop)
 
-If you installed a macOS package manually, run the new package to update the app and helper together. On Linux, install the new package or replace the portable file. The in-app updater checks stable releases only.
+Open **Settings → Updates** to see your installed version. On a beta, **Check for updates** looks for newer signed betas and stable releases. Stable builds check only stable releases. Linux DEB and RPM packages skip in-app checks. Get the new package from GitHub Releases.
+
+The macOS installer edition shows the new version and installation instructions. If you installed manually, download the .pkg for your Mac from GitHub Releases to update the app and helper together.
+
+For a standalone executable, use **Update now**. Save any captures you need before restarting, as restarting clears the capture history.
 
 <a name="verify"></a>
 

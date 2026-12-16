@@ -2,7 +2,7 @@
 
 [English](../en/01-start.md) · [한국어](../ko/01-start.md) · [日本語](../ja/01-start.md)
 
-**ベータ 5 の初回起動前に**、旧版に戻す可能性がある場合はアプリを終了し、**debug-rules.sqlite3** を安全な場所にコピーしてください。既存のルールがあれば初めて開くときに、なければ初回保存時に形式 3 に移行します。旧版では移行後のデータベースを開けません。 OS に合うパッケージを選び、キャプチャの操作を確認します。画面例は英語表示で、架空のショップのデータを使っています。
+OS に合うパッケージを選び、キャプチャの操作を確認します。画面例は英語表示で、架空のショップのデータを使っています。
 
 **[macOS · Homebrew · 推奨](../../README.ja.md#install-macos)** · **[Windows · Scoop · 推奨](../../README.ja.md#install-windows)** · [Linux](../../README.ja.md#install-linux) · [インストールとダウンロードの検証](../../README.ja.md#verify)
 

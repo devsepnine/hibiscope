@@ -2,7 +2,7 @@
 
 [English](../en/06-rules.md) · [한국어](../ko/06-rules.md) · [日本語](../ja/06-rules.md)
 
-Change the displayed price from 24 to 19 for a test client. Keep the original request as a baseline before adding the rule. **Before launching beta 5 for the first time**, quit HibiScope and copy **debug-rules.sqlite3** to a secure location if you might downgrade. HibiScope converts existing rules to format 3 on first open, or on first save if there are no rules. Older versions cannot open the converted database.
+Change the displayed price from 24 to 19 for a test client. Keep the original request as a baseline before adding the rule.
 
 ## 1. Open the JSON tree
 

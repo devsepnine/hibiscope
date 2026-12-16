@@ -2,7 +2,7 @@
 
 [English](../en/01-start.md) · [한국어](../ko/01-start.md) · [日本語](../ja/01-start.md)
 
-**Before launching beta 5 for the first time**, quit HibiScope and copy **debug-rules.sqlite3** to a secure location if you might downgrade. HibiScope converts existing rules to format 3 on first open, or on first save if there are no rules. Older versions cannot open the converted database. Choose the package for your OS, then find the capture controls. The examples use fictional store data in the English interface.
+Choose the package for your OS, then find the capture controls. The examples use fictional store data in the English interface.
 
 **[macOS · Homebrew · Recommended](../../README.md#install-macos)** · **[Windows · Scoop · Recommended](../../README.md#install-windows)** · [Linux](../../README.md#install-linux) · [Install and verify your download](../../README.md#verify)
 

@@ -2,7 +2,7 @@
 
 [English](../en/11-mcp.md) · [한국어](../ko/11-mcp.md) · [日本語](../ja/11-mcp.md)
 
-Re-register clients that used the old mcp.token file. Choose your client in **AI connection guide**. Client settings store the token in plain text. Clear clipboard history and keep the token private. Restart the client and check for hibiscope in **/mcp**. If exposed, regenerate the token and register again.
+**AI connection guide**. Client settings store the token in plain text. Clear clipboard history and keep the token private. Restart the client and check for hibiscope in **/mcp**. If exposed, regenerate the token and register again.
 
 ## 1. Start the local server
 

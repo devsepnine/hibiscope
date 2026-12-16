@@ -1,9 +1,9 @@
 "use strict";
 const $ = id => document.getElementById(id)
 const dict = {
-  ko: ["사용 설명서","문서 검색","다운로드","처음 시작하기","요청 분석","디버깅","연결과 관리","첫 요청 캡처하기","예제 보기","자주 찾는 작업","캡처부터 응답 비교까지","HTTP·HTTPS 요청의 헤더와 본문을 읽고, JSON 값을 바꾼 뒤 두 응답을 비교해 보세요.","영어 화면은 HibiScope 0.1.0-beta.4와 0.1.0-beta.5에서 가상 쇼핑몰 데이터와 기기 상태로 만들었습니다. 허가받은 통신만 검사하세요.","검색 결과가 없습니다. 다른 단어로 검색하세요.","닫기","이미지 확대","언어","목차","설치 파일 확인","메뉴","상품 가격을 24에서 19로 바꾸고 비교하기"],
-  en: ["User guide","Search the guide","Download","Get started","Inspect traffic","Debug","Connect & manage","Capture a request","Watch the demo","Popular tasks","From capture to comparison","Inspect HTTP and HTTPS requests, then change a JSON value and compare the results.","English screenshots from HibiScope 0.1.0-beta.4 and 0.1.0-beta.5 use simulated store traffic and device states. Inspect only authorized traffic.","No matches. Try a different search.","Close","Enlarge image","Language","Contents","Verify downloads","Menu","Change the product price from 24 to 19 and compare"],
-  ja: ["ユーザーガイド","ガイドを検索","ダウンロード","はじめに","通信の確認","デバッグ","接続と管理","最初の通信を記録","操作例を見る","よく使う操作","記録から応答の比較まで","HTTP・HTTPS リクエストのヘッダーと本文を調べ、JSON の値を変更して結果を比較してみましょう。","英語の画面は HibiScope 0.1.0-beta.4 と 0.1.0-beta.5 で架空の通信と端末の状態を使って作成しました。許可された通信だけを検査してください。","一致する項目がありません。別の語で検索してください。","閉じる","画像を拡大","言語","目次","ファイルを検証","メニュー","商品価格を 24 から 19 に変更して比較する"]
+  ko: ["사용 설명서","문서 검색","다운로드","처음 시작하기","요청 분석","디버깅","연결과 관리","첫 요청 캡처하기","예제 보기","자주 찾는 작업","캡처부터 응답 비교까지","HTTP·HTTPS 요청의 헤더와 본문을 읽고, JSON 값을 바꾼 뒤 두 응답을 비교해 보세요.","영어 화면은 가상 쇼핑몰 데이터와 기기 상태로 만들었습니다. 허가받은 통신만 검사하세요.","검색 결과가 없습니다. 다른 단어로 검색하세요.","닫기","이미지 확대","언어","목차","설치 파일 확인","메뉴","상품 가격을 24에서 19로 바꾸고 비교하기"],
+  en: ["User guide","Search the guide","Download","Get started","Inspect traffic","Debug","Connect & manage","Capture a request","Watch the demo","Popular tasks","From capture to comparison","Inspect HTTP and HTTPS requests, then change a JSON value and compare the results.","English screenshots use simulated store traffic and device states. Inspect only authorized traffic.","No matches. Try a different search.","Close","Enlarge image","Language","Contents","Verify downloads","Menu","Change the product price from 24 to 19 and compare"],
+  ja: ["ユーザーガイド","ガイドを検索","ダウンロード","はじめに","通信の確認","デバッグ","接続と管理","最初の通信を記録","操作例を見る","よく使う操作","記録から応答の比較まで","HTTP・HTTPS リクエストのヘッダーと本文を調べ、JSON の値を変更して結果を比較してみましょう。","英語の画面は架空の通信と端末の状態を使って作成しました。許可された通信だけを検査してください。","一致する項目がありません。別の語で検索してください。","閉じる","画像を拡大","言語","目次","ファイルを検証","メニュー","商品価格を 24 から 19 に変更して比較する"]
 }
 const base = "https://github.com/devsepnine/hibiscope"
 const packages = {
@@ -58,7 +58,7 @@ function side(current) {
   nav.innerHTML='<a href="'+route()+'" '+(!current?'aria-current="page"':'')+'><span>⌂</span>'+t[0]+'</a>'+
     pages.map(c=>(groups[c.i]?'<h2>'+groups[c.i]+'</h2>':'')+
       '<a href="'+route(c.id)+'" '+(c===current?'aria-current="page"':'')+'><span>'+number(c.i+1)+'</span>'+escapeText(c.title)+'</a>').join("")+
-    '<footer>HibiScope · 0.1.0-beta.5</footer>'
+    '<footer>HibiScope · 0.1.0-beta.6</footer>'
   const active=nav.querySelector("[aria-current]")
   if(active.offsetTop<nav.scrollTop || active.offsetTop+active.offsetHeight>nav.scrollTop+nav.clientHeight)
     nav.scrollTop=active.offsetTop-nav.clientHeight/2
@@ -80,7 +80,7 @@ function landing() {
     '<a href="'+route(id,step)+'"><b>'+(i+1)+'</b>'+label+'</a>').join("")
   const pins = areas.map(([label,id,step],i) =>
     '<a href="'+route(id,step)+'" title="'+label+'" aria-label="'+label+'">'+(i+1)+'</a>').join("")
-  main.innerHTML='<div class="topline"><span class="tag">0.1.0-beta.5</span> macOS · Windows · Linux</div>'+
+  main.innerHTML='<div class="topline"><span class="tag">0.1.0-beta.6</span> macOS · Windows · Linux</div>'+
     '<h1>HibiScope '+t[0]+'</h1><p class="lead">'+t[11]+'</p>'+
     '<div class="ref"><a href="'+route("start")+'">'+packages[lang][0]+' · macOS Homebrew / Windows Scoop</a><a href="'+route("settings",3)+'">'+packages[lang][1]+' →</a></div>'+
     '<div class="actions"><a class="btn primary" href="'+route("capture")+'">'+t[7]+' <span>→</span></a><button class="btn" id="tour">▷　'+t[8]+'</button></div>'+
