@@ -4,7 +4,7 @@
 
 These English screenshots use HibiScope 0.1.0-beta.4 and 0.1.0-beta.5 with simulated traffic, device states and example addresses. Use a test server you control. Never share credentials or private keys.
 
-[macOS](../../README.md#install-macos) · [Windows](../../README.md#install-windows) · [Linux](../../README.md#install-linux) · [Install and verify your download](../../README.md#verify)
+**[macOS · Homebrew · Recommended](../../README.md#install-macos)** · **[Windows · Scoop · Recommended](../../README.md#install-windows)** · [Linux](../../README.md#install-linux) · [Install and verify your download](../../README.md#verify)
 
 1. [Install and get oriented](01-start.md)
 2. [Capture the first request](02-capture.md)

@@ -4,11 +4,11 @@
 
 **Before launching beta 5 for the first time**, quit HibiScope and copy **debug-rules.sqlite3** to a secure location if you might downgrade. HibiScope converts existing rules to format 3 on first open, or on first save if there are no rules. Older versions cannot open the converted database. Choose the package for your OS, then find the capture controls. The examples use fictional store data in the English interface.
 
-[macOS](../../README.md#install-macos) · [Windows](../../README.md#install-windows) · [Linux](../../README.md#install-linux) · [Install and verify your download](../../README.md#verify)
+**[macOS · Homebrew · Recommended](../../README.md#install-macos)** · **[Windows · Scoop · Recommended](../../README.md#install-windows)** · [Linux](../../README.md#install-linux) · [Install and verify your download](../../README.md#verify)
 
 ## 1. Open the setup guide
 
-On macOS 13 or later, install the Homebrew Cask or choose the .pkg for Apple Silicon or Intel. On Windows x64 use Scoop. On Ubuntu 24.04 or Fedora 45 x64 choose .deb or .rpm respectively. Follow the installation link above for commands and verification. Open HibiScope and select **Setup guide**.
+We recommend **Homebrew Cask** on macOS 13 or later and **Scoop** on Windows x64. Use the same tool for future upgrades. Use .deb on Ubuntu 24.04 x64 or .rpm on Fedora 45 x64. Follow the links above to install and verify HibiScope, then open **Setup guide**.
 
 ![Open the setup guide](../images/guide.png)
 

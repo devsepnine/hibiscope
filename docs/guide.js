@@ -6,6 +6,11 @@ const dict = {
   ja: ["ユーザーガイド","ガイドを検索","ダウンロード","はじめに","通信の確認","デバッグ","接続と管理","最初の通信を記録","操作例を見る","よく使う操作","記録から応答の比較まで","HTTP・HTTPS リクエストのヘッダーと本文を調べ、JSON の値を変更して結果を比較してみましょう。","英語の画面は HibiScope 0.1.0-beta.4 と 0.1.0-beta.5 で架空の通信と端末の状態を使って作成しました。許可された通信だけを検査してください。","一致する項目がありません。別の語で検索してください。","閉じる","画像を拡大","言語","目次","ファイルを検証","メニュー","商品価格を 24 から 19 に変更して比較する"]
 }
 const base = "https://github.com/devsepnine/hibiscope"
+const packages = {
+  ko: ["권장 설치", "업그레이드 명령"],
+  en: ["Recommended installation", "Upgrade commands"],
+  ja: ["推奨のインストール方法", "更新コマンド"]
+}
 const unavailable = {
   ko: ["이 장을 불러오지 못했습니다.", "다시 시도"],
   en: ["This chapter could not be loaded.", "Try again"],
@@ -77,11 +82,19 @@ function landing() {
     '<a href="'+route(id,step)+'" title="'+label+'" aria-label="'+label+'">'+(i+1)+'</a>').join("")
   main.innerHTML='<div class="topline"><span class="tag">0.1.0-beta.5</span> macOS · Windows · Linux</div>'+
     '<h1>HibiScope '+t[0]+'</h1><p class="lead">'+t[11]+'</p>'+
+    '<div class="ref"><a href="'+route("start")+'">'+packages[lang][0]+' · macOS Homebrew / Windows Scoop</a><a href="'+route("settings",3)+'">'+packages[lang][1]+' →</a></div>'+
     '<div class="actions"><a class="btn primary" href="'+route("capture")+'">'+t[7]+' <span>→</span></a><button class="btn" id="tour">▷　'+t[8]+'</button></div>'+
     '<div class="demo"><div class="map">'+screen("overview.png",pages[1].steps?.[2]?.name ?? t[0],false)+pins+'</div></div>'+
     '<div class="areas">'+links+'</div><p class="note">'+t[12]+'</p>'+
     '<h2 class="shortcuts">'+t[9]+'</h2><div class="jump">'+[0,2,5,7,9,12].map(i=>jump(pages[i])).join("")+'</div>'
   $("tour").onclick=()=>zoom("images/walkthrough.gif",t[10]+" · "+t[20])
+}
+function stepBody(s) {
+  return s.body.split(/^```(?:bash|powershell)\n([\s\S]*?)\n```$/m)
+    .map((part,i)=>i%2
+      ? '<pre><code>'+escapeText(part)+'</code></pre>'
+      : '<p class="'+(s.warn?'warn':'')+'">'+pretty(part.trim()).replaceAll("\\\n","<br>")+'</p>')
+    .join("")
 }
 function article(c) {
   if(c.failed){
@@ -92,13 +105,14 @@ function article(c) {
     return
   }
   const readme=base+"/blob/main/README"+(lang==="en"?"":"."+lang)+".md#"
-  const links=["macOS","Windows","Linux",t[18]].map((label,i)=>'<a href="'+readme+(i===3?"verify":"install-"+label.toLowerCase())+'">'+label+' ↗</a>').join("")
+  const links=[["macOS · Homebrew","install-macos"],["Windows · Scoop","install-windows"],["Linux","install-linux"],[t[18],"verify"]]
+    .map(([label,anchor])=>'<a href="'+readme+anchor+'">'+label+' ↗</a>').join("")
   const prev=pages[c.i-1], next=pages[c.i+1]
   main.innerHTML='<article><div class="topline"><a href="'+route()+'">'+t[0]+'</a> / <span class="tag">'+number(c.i+1)+' / '+pages.length+'</span></div>'+
     '<h1>'+escapeText(c.title)+'</h1><p class="lead">'+pretty(c.lead)+'</p>'+
-    (c.i===0?'<div class="ref">'+links+'</div>':'')+
+    (c.i===0?'<div class="ref">'+links+'<a href="'+route("settings",3)+'">'+packages[lang][1]+' →</a></div>':'')+
     c.steps.map((s,i)=>'<section id="step-'+(i+1)+'"><div class="step"><span>'+number(i+1)+'</span><h2>'+escapeText(s.name)+'</h2></div>'+
-      '<p class="'+(s.warn?'warn':'')+'">'+pretty(s.body)+'</p>'+screen(s.img,s.name,i>0)+'</section>').join("")+
+      stepBody(s)+screen(s.img,s.name,i>0)+'</section>').join("")+
     '<div class="next"><a href="'+route(prev?.id)+'"><b>←</b>'+(prev?escapeText(prev.title):t[17])+'</a>'+
     (next?jump(next):'<a href="'+route()+'">'+t[17]+'<b>↑</b></a>')+'</div></article>'
 }

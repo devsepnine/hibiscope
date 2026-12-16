@@ -4,7 +4,7 @@
 
 英語の画面例は HibiScope 0.1.0-beta.4 と 0.1.0-beta.5 で架空の通信、端末の状態、アドレスを使って作成しました。自分で管理する検証サーバーを使い、認証情報と秘密鍵は共有しないでください。
 
-[macOS](../../README.ja.md#install-macos) · [Windows](../../README.ja.md#install-windows) · [Linux](../../README.ja.md#install-linux) · [インストールとダウンロードの検証](../../README.ja.md#verify)
+**[macOS · Homebrew · 推奨](../../README.ja.md#install-macos)** · **[Windows · Scoop · 推奨](../../README.ja.md#install-windows)** · [Linux](../../README.ja.md#install-linux) · [インストールとダウンロードの検証](../../README.ja.md#verify)
 
 1. [インストールと初回起動](01-start.md)
 2. [最初のリクエストを記録する](02-capture.md)

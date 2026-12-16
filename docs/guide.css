@@ -114,3 +114,5 @@ article section{margin-top:32px}
 kbd{display:none}
 }
 @media(max-width:390px){#home img{display:none}.bar{gap:5px}#download{padding:5px}}
+
+article pre{padding:14px 16px;border:1px solid var(--rule);border-radius:10px;background:var(--soft);overflow:auto;font-size:clamp(13px,2vw,15px);line-height:1.7}

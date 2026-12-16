@@ -6,6 +6,10 @@ HibiScope is a desktop HTTP and HTTPS debugging proxy. Capture a request, inspec
 
 **[Latest release · Downloads and release notes](https://github.com/devsepnine/hibiscope/releases)** · **[Web guide](https://devsepnine.github.io/hibiscope/#/en)**
 
+**Install · Recommended** · [macOS · Homebrew](#install-macos) · [Windows · Scoop](#install-windows) · [Linux](#install-linux)
+
+**Upgrade** · [Homebrew](#upgrade-homebrew) · [Scoop](#upgrade-scoop)
+
 > **Before launching beta 5 for the first time**, quit HibiScope and copy **debug-rules.sqlite3** to a secure location if you might downgrade. HibiScope converts existing rules to format 3 on first open, or on first save if there are no rules. Older versions cannot open the converted database.
 
 macOS `~/Library/Application Support/hibi-proxy/` · Windows `%LOCALAPPDATA%\hibi-proxy\` · Linux `$XDG_CONFIG_HOME/hibi-proxy/` default `~/.config/hibi-proxy/`
@@ -25,7 +29,7 @@ These English screenshots use HibiScope 0.1.0-beta.4 and 0.1.0-beta.5 with simul
 
 ## Installation
 
-[macOS](#install-macos) · [Windows](#install-windows) · [Linux](#install-linux)
+**Recommended** · [macOS 13+ · Homebrew](#install-macos) · [Windows x64 · Scoop](#install-windows) · [Linux](#install-linux)
 
 Choose your operating system and follow **one** installation method. For commands, paste one line at a time, press Enter and wait for it to finish. Stop if you see an error.
 
@@ -46,6 +50,17 @@ Homebrew may ask you to trust the HibiScope Cask from the `devsepnine/brew` tap.
 ```bash
 brew trust --cask devsepnine/brew/hibiscope
 brew install --cask devsepnine/brew/hibiscope
+```
+
+<a name="upgrade-homebrew"></a>
+
+#### Homebrew · Upgrade
+
+Stop capture and quit HibiScope before upgrading. In Terminal, refresh Homebrew’s package information, then upgrade the HibiScope cask.
+
+```bash
+brew update
+brew upgrade --cask hibiscope
 ```
 
 <details>
@@ -88,6 +103,17 @@ Install and launch the app. Next time, search for **HibiScope** in Start.
 ```powershell
 scoop install hibi/hibiscope
 hibiscope
+```
+
+<a name="upgrade-scoop"></a>
+
+#### Scoop · Upgrade
+
+Stop capture and quit HibiScope before upgrading. In a non-admin PowerShell window, update Scoop and its buckets, then upgrade HibiScope.
+
+```powershell
+scoop update
+scoop update hibiscope
 ```
 
 <details>
@@ -183,7 +209,9 @@ Client settings store the token in plain text. Clear clipboard history and keep 
 
 ## Updates and verification
 
-Stop capture and quit before upgrading. For the Homebrew Cask, run `brew update && brew upgrade --cask hibiscope`. For Scoop, run `scoop update` and then `scoop update hibiscope`. If you installed a macOS package manually, run the new package to update the app and helper together. On Linux, install the new package or replace the portable file. The in-app updater checks stable releases only.
+Stop capture and quit HibiScope before upgrading. [Homebrew](#upgrade-homebrew) · [Scoop](#upgrade-scoop)
+
+If you installed a macOS package manually, run the new package to update the app and helper together. On Linux, install the new package or replace the portable file. The in-app updater checks stable releases only.
 
 <a name="verify"></a>
 

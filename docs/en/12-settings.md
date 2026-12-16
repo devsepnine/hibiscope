@@ -16,9 +16,20 @@ With **Hide to tray**, closing the window can leave capture running. Choose **Sh
 
 ![Decide what closing does](../images/tray.png)
 
-## 3. Check for a newer version
+## 3. Check for a newer version · Upgrade
 
-In the macOS package, **Settings → Updates** shows the installed version. Choose **Check for updates** to check stable releases. To upgrade, stop capture, quit and update the app and helper together with the package or Homebrew. Check Releases directly for betas.
+Check your version in **Settings → Updates**. **Check for updates** covers stable releases only. See Releases for betas. Stop capture and quit HibiScope before upgrading.\
+**macOS · Homebrew** · In Terminal, refresh Homebrew’s package information, then upgrade the HibiScope cask.
+```bash
+brew update
+brew upgrade --cask hibiscope
+```
+**Windows · Scoop** · In a non-admin PowerShell window, update Scoop and its buckets, then upgrade HibiScope.
+```powershell
+scoop update
+scoop update hibiscope
+```
+For a manual macOS installation, run the new .pkg to update both the app and helper.
 
 ![Check for a newer version](../images/updates.png)
 

@@ -16,9 +16,20 @@
 
 ![閉じる操作を設定する](../images/tray.png)
 
-## 3. 更新を確認する
+## 3. 更新を確認する · アップグレード
 
-macOS パッケージ版は **Settings → Updates** で現在のバージョンを表示します。**Check for updates** は正式版だけを確認します。停止・終了後、パッケージまたは Homebrew でアプリとヘルパーを一緒に更新します。ベータ版は Releases で確認してください。
+**Settings → Updates** で現在のバージョンを確認します。**Check for updates** の対象は正式版のみです。ベータ版は Releases で確認してください。 更新前にキャプチャを停止し、HibiScope を終了してください。\
+**macOS · Homebrew** · ターミナルで Homebrew のパッケージ情報を更新してから HibiScope Cask を更新します。
+```bash
+brew update
+brew upgrade --cask hibiscope
+```
+**Windows · Scoop** · 通常権限の PowerShell で Scoop とバケットを更新してから HibiScope を更新します。
+```powershell
+scoop update
+scoop update hibiscope
+```
+macOS に手動でインストールした場合は新しい .pkg でアプリとヘルパーを一緒に更新します。
 
 ![更新を確認する](../images/updates.png)
 

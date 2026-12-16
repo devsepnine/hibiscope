@@ -4,7 +4,7 @@
 
 영어 화면은 HibiScope 0.1.0-beta.4와 0.1.0-beta.5에서 예제 트래픽, 기기 상태와 가상 주소로 만들었습니다. 본인이 관리하는 테스트 서버를 사용하세요. 인증 정보와 개인 키를 공유하지 마세요.
 
-[macOS](../../README.ko.md#install-macos) · [Windows](../../README.ko.md#install-windows) · [Linux](../../README.ko.md#install-linux) · [설치와 다운로드 검증](../../README.ko.md#verify)
+**[macOS · Homebrew · 권장](../../README.ko.md#install-macos)** · **[Windows · Scoop · 권장](../../README.ko.md#install-windows)** · [Linux](../../README.ko.md#install-linux) · [설치와 다운로드 검증](../../README.ko.md#verify)
 
 1. [설치와 첫 실행](01-start.md)
 2. [첫 요청 캡처](02-capture.md)

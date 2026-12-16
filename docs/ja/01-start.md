@@ -4,11 +4,11 @@
 
 **ベータ 5 の初回起動前に**、旧版に戻す可能性がある場合はアプリを終了し、**debug-rules.sqlite3** を安全な場所にコピーしてください。既存のルールがあれば初めて開くときに、なければ初回保存時に形式 3 に移行します。旧版では移行後のデータベースを開けません。 OS に合うパッケージを選び、キャプチャの操作を確認します。画面例は英語表示で、架空のショップのデータを使っています。
 
-[macOS](../../README.ja.md#install-macos) · [Windows](../../README.ja.md#install-windows) · [Linux](../../README.ja.md#install-linux) · [インストールとダウンロードの検証](../../README.ja.md#verify)
+**[macOS · Homebrew · 推奨](../../README.ja.md#install-macos)** · **[Windows · Scoop · 推奨](../../README.ja.md#install-windows)** · [Linux](../../README.ja.md#install-linux) · [インストールとダウンロードの検証](../../README.ja.md#verify)
 
 ## 1. セットアップガイドを開く
 
-macOS 13 以降は Homebrew Cask または Apple Silicon・Intel 用の .pkg、Windows x64 は Scoop、Ubuntu 24.04 と Fedora 45 の x64 はそれぞれ .deb と .rpm を選びます。上のインストール手順で検証方法を確認し、起動後に **Setup guide** を開きます。
+macOS 13 以降では **Homebrew Cask**、Windows x64 では **Scoop** を推奨します。次回の更新にも同じツールを使えます。Ubuntu 24.04 x64 では .deb、Fedora 45 x64 では .rpm を使います。上のリンクでインストールと検証の手順を確認し、アプリで **Setup guide** を開きます。
 
 ![セットアップガイドを開く](../images/guide.png)
 

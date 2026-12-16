@@ -16,9 +16,20 @@
 
 ![창을 닫을 때 동작 선택하기](../images/tray.png)
 
-## 3. 새 버전 확인하기
+## 3. 새 버전 확인하기 · 업그레이드
 
-macOS 설치판의 **Settings → Updates**에 설치 버전이 표시됩니다. **Check for updates**는 정식판만 확인합니다. 업데이트할 때는 캡처를 멈추고 앱을 종료한 뒤 설치 패키지나 Homebrew로 앱과 헬퍼를 함께 갱신하세요. 베타는 Releases에서 직접 확인합니다.
+**Settings → Updates**에서 설치 버전을 확인하세요. **Check for updates**는 정식판만 확인합니다. 베타는 Releases에서 확인하세요. 업그레이드 전에 캡처를 중지하고 HibiScope를 완전히 종료하세요.\
+**macOS · Homebrew** · 터미널에서 먼저 Homebrew의 패키지 정보를 갱신하고 HibiScope Cask를 업그레이드하세요.
+```bash
+brew update
+brew upgrade --cask hibiscope
+```
+**Windows · Scoop** · 일반 사용자 PowerShell에서 Scoop과 버킷을 갱신한 뒤 HibiScope를 업그레이드하세요.
+```powershell
+scoop update
+scoop update hibiscope
+```
+직접 설치한 macOS 패키지는 새 .pkg로 앱과 헬퍼를 함께 갱신하세요.
 
 ![새 버전 확인하기](../images/updates.png)
 

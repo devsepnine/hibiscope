@@ -6,6 +6,10 @@ HibiScope はデスクトップ向けの HTTP・HTTPS デバッグプロキシ�
 
 **[最新リリース · ダウンロードとリリースノート](https://github.com/devsepnine/hibiscope/releases)** · **[ウェブガイド](https://devsepnine.github.io/hibiscope/#/ja)**
 
+**インストール · 推奨** · [macOS · Homebrew](#install-macos) · [Windows · Scoop](#install-windows) · [Linux](#install-linux)
+
+**更新** · [Homebrew](#upgrade-homebrew) · [Scoop](#upgrade-scoop)
+
 > **ベータ 5 の初回起動前に**、旧版に戻す可能性がある場合はアプリを終了し、**debug-rules.sqlite3** を安全な場所にコピーしてください。既存のルールがあれば初めて開くときに、なければ初回保存時に形式 3 に移行します。旧版では移行後のデータベースを開けません。
 
 macOS `~/Library/Application Support/hibi-proxy/` · Windows `%LOCALAPPDATA%\hibi-proxy\` · Linux `$XDG_CONFIG_HOME/hibi-proxy/` 既定値 `~/.config/hibi-proxy/`
@@ -25,7 +29,7 @@ macOS `~/Library/Application Support/hibi-proxy/` · Windows `%LOCALAPPDATA%\hib
 
 ## インストール
 
-[macOS](#install-macos) · [Windows](#install-windows) · [Linux](#install-linux)
+**推奨** · [macOS 13+ · Homebrew](#install-macos) · [Windows x64 · Scoop](#install-windows) · [Linux](#install-linux)
 
 お使いの OS に合わせて、インストール方法を **1 つだけ** 選んでください。コマンドは 1 行ずつ貼り付けて Enter を押し、完了を待ちます。エラーが出たら次に進まないでください。
 
@@ -46,6 +50,17 @@ Homebrew が `devsepnine/brew` の HibiScope Cask を信頼するかどうか確
 ```bash
 brew trust --cask devsepnine/brew/hibiscope
 brew install --cask devsepnine/brew/hibiscope
+```
+
+<a name="upgrade-homebrew"></a>
+
+#### Homebrew · アップグレード
+
+更新前にキャプチャを停止し、HibiScope を終了してください。 ターミナルで Homebrew のパッケージ情報を更新してから HibiScope Cask を更新します。
+
+```bash
+brew update
+brew upgrade --cask hibiscope
 ```
 
 <details>
@@ -88,6 +103,17 @@ scoop bucket add hibi https://github.com/devsepnine/scoop-bucket
 ```powershell
 scoop install hibi/hibiscope
 hibiscope
+```
+
+<a name="upgrade-scoop"></a>
+
+#### Scoop · アップグレード
+
+更新前にキャプチャを停止し、HibiScope を終了してください。 通常権限の PowerShell で Scoop とバケットを更新してから HibiScope を更新します。
+
+```powershell
+scoop update
+scoop update hibiscope
 ```
 
 <details>
@@ -183,7 +209,9 @@ password や accessToken などの項目名を検出すると確認画面が開�
 
 ## 更新とファイルの検証
 
-更新前にキャプチャを停止し、アプリを終了してください。Homebrew Cask では `brew update && brew upgrade --cask hibiscope`、Scoop では `scoop update` に続けて `scoop update hibiscope` を実行します。macOS でパッケージを手動でインストールした場合は、新しいパッケージでアプリとヘルパーを一緒に更新してください。 Linux では新しいパッケージをインストールするか、単体の実行ファイルを置き換えます。アプリ内の更新確認は正式版のみが対象です。
+更新前にキャプチャを停止し、HibiScope を終了してください。 [Homebrew](#upgrade-homebrew) · [Scoop](#upgrade-scoop)
+
+macOS でパッケージを手動でインストールした場合は、新しいパッケージでアプリとヘルパーを一緒に更新してください。 Linux では新しいパッケージをインストールするか、単体の実行ファイルを置き換えます。アプリ内の更新確認は正式版のみが対象です。
 
 <a name="verify"></a>
 
