@@ -2,7 +2,7 @@
 
 [English](../en/06-rules.md) · [한국어](../ko/06-rules.md) · [日本語](../ja/06-rules.md)
 
-Change the displayed price from 24 to 19 for a test client. Keep the original request as a baseline before adding the rule.
+Change the displayed price from 24 to 19 for a test client. Keep the original request as a baseline before adding the rule. **Before launching beta 5 for the first time**, quit HibiScope and copy **debug-rules.sqlite3** to a secure location if you might downgrade. HibiScope converts existing rules to format 3 on first open, or on first save if there are no rules. Older versions cannot open the converted database.
 
 ## 1. Open the JSON tree
 
@@ -18,7 +18,7 @@ Search for price. Check that the current value is 24. Right-click the item and s
 
 ## 3. Enter a number
 
-Check the exact URL and JSON Pointer **/price**. Enter **19** without quotes to keep the numeric type. Leave status and Content-Type unchanged and select **Add rule**.
+Check the exact URL and JSON Pointer **/price**. Enter **19** without quotes to keep the numeric type. Leave status and Content-Type unchanged and select **Add rule**. For sensitive fields, see step 7.
 
 ![Enter a number](../images/edit.png)
 
@@ -36,9 +36,15 @@ For a complete replacement use **Response → Edit response JSON**. Keep valid J
 
 ## 6. Change an outgoing body
 
-> **Saving your first request JSON rule upgrades the rules database. Existing profiles and rules are preserved, but older versions without support for this format cannot open it. Back up the database before saving if you plan to downgrade.** **Request → Edit request JSON** changes what reaches the server. Test only against a sandbox. For a basket POST, check productId and quantity before enabling the rule.
+**Request → Edit request JSON** changes what reaches the server. Test only against a sandbox. For a basket POST, check productId and quantity before enabling the rule.
 
 ![Change an outgoing body](../images/request-json.png)
+
+## 7. Choose how long to keep a sensitive rule
+
+> Field names like password or accessToken trigger a warning. Check values yourself because detection uses names only. **Cancel** returns to the editor. **Use this session only** discards changes when you switch profiles or quit, preserving the saved original. Choose **Save anyway** to keep changes after restart.
+
+![Choose how long to keep a sensitive rule](../images/sensitive.png)
 
 ---
 

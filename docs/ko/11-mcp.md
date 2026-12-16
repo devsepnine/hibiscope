@@ -2,23 +2,23 @@
 
 [English](../en/11-mcp.md) · [한국어](../ko/11-mcp.md) · [日本語](../ja/11-mcp.md)
 
-Codex CLI나 Claude Code를 로컬 MCP 서버에 연결합니다. 첫 요청은 캡처 상태 조회로 시작하세요.
+기존 mcp.token 파일을 쓰던 클라이언트는 다시 등록하세요. **AI connection guide**에서 사용할 클라이언트를 선택하세요. 클라이언트 설정에는 토큰이 평문으로 남습니다. 클립보드 기록을 지우고 토큰을 공유하지 마세요. 클라이언트를 재시작하고 **/mcp**에서 hibiscope를 확인하세요. 토큰이 노출되면 재발급하고 다시 등록하세요.
 
 ## 1. 로컬 서버 켜기
 
-> **Settings → AI (MCP)**에서 **Enable local MCP server**를 켜세요. 서버 주소는 127.0.0.1:9901입니다. 요청 요약 조회, 캡처 제어, 저장된 규칙 변경이 가능하므로 신뢰하는 클라이언트에만 연결하세요.
+> **Settings → AI (MCP) → Enable local MCP server**를 켜세요. 서버는 앱을 열 때마다 꺼져 있습니다. 켜면 읽기 전용으로 시작합니다. **Allow all connected clients**를 켜면 모든 연결 클라이언트가 캡처를 제어하고 저장된 규칙을 편집할 수 있습니다. 서버를 다시 켜거나 토큰을 재발급하면 읽기 전용으로 돌아갑니다. **127.0.0.1:9901**
 
 ![로컬 서버 켜기](../images/mcp.png)
 
 ## 2. Codex CLI 등록하기
 
-**AI connection guide → Codex CLI**를 선택합니다. 서버가 준비되면 앱의 **Copy registration command**를 눌러 Bash·Zsh 또는 Windows PowerShell에서 한 번 실행하세요. 화면에는 가려져도 복사한 명령에는 실제 토큰이 있으니 채팅에 붙여 넣지 마세요.
+**Codex CLI** · **Copy registration command**로 복사한 명령을 Bash나 Zsh에서 실행하세요. Windows에서는 PowerShell을 사용하세요. 명령에는 토큰이 없습니다. 터미널에 **HibiScope token**이 표시되면 **Copy token**을 눌러 붙여넣고 Enter를 누르세요. 입력값은 보이지 않습니다.
 
 ![Codex CLI 등록하기](../images/codex.png)
 
 ## 3. Claude Code 등록과 연결 확인
 
-Claude Code는 해당 탭에서 명령을 복사해 프로젝트 폴더에서 실행합니다. 두 클라이언트 모두 재시작하고 **/mcp**에서 hibiscope를 찾으세요. “HibiScope의 캡처 상태를 알려줘”라고 요청하세요. 앱을 다시 열면 서버를 다시 켜고, 토큰이 노출됐다면 재발급 후 재등록하세요.
+Claude Code는 프로젝트 폴더에서 진행하세요. 기존 로컬 등록을 교체할 때만 먼저 **claude mcp remove --scope local hibiscope**를 실행하세요. **Copy registration command**로 복사한 명령을 Bash나 Zsh에서 실행하세요. Windows에서는 PowerShell을 사용하세요. 명령에는 토큰이 없습니다. 터미널에 **HibiScope token**이 표시되면 **Copy token**을 눌러 붙여넣고 Enter를 누르세요. 입력값은 보이지 않습니다. 클라이언트를 재시작하고 **/mcp**에서 hibiscope를 확인하세요.
 
 ![Claude Code 등록과 연결 확인](../images/claude.png)
 

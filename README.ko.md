@@ -6,6 +6,10 @@ HibiScope는 데스크톱용 HTTP·HTTPS 디버깅 프록시입니다. 요청과
 
 **[최신 릴리스 · 다운로드와 릴리스 노트](https://github.com/devsepnine/hibiscope/releases)** · **[웹 사용 설명서](https://devsepnine.github.io/hibiscope/#/ko)**
 
+> **베타 5를 처음 실행하기 전에** 구버전으로 돌아갈 가능성이 있다면 앱을 종료하고 **debug-rules.sqlite3**를 안전한 곳에 복사하세요. 기존 규칙이 있으면 처음 열 때, 없으면 처음 저장할 때 DB가 형식 3으로 바뀝니다. 구버전에서는 변환된 DB를 열 수 없습니다.
+
+macOS `~/Library/Application Support/hibi-proxy/` · Windows `%LOCALAPPDATA%\hibi-proxy\` · Linux `$XDG_CONFIG_HOME/hibi-proxy/` 기본값 `~/.config/hibi-proxy/`
+
 **[사용 설명서](docs/ko/README.md)** · [첫 요청 캡처](docs/ko/02-capture.md) · [HTTPS 본문 검사](docs/ko/03-https.md) · [JSON 값 변경](docs/ko/06-rules.md) · [재전송과 비교](docs/ko/08-replay.md) · [Mac에 모바일 기기 연결](docs/ko/10-mobile.md) · [AI 클라이언트 연결](docs/ko/11-mcp.md) · [문제 해결](docs/ko/13-trouble.md)
 
 ![요청과 응답 나란히 보기](docs/images/overview.png)
@@ -17,7 +21,7 @@ HibiScope는 데스크톱용 HTTP·HTTPS 디버깅 프록시입니다. 요청과
 
 </details>
 
-영어 화면은 HibiScope 0.1.0-beta.4에서 예제 트래픽, 기기 상태와 가상 주소로 만들었습니다. 본인이 관리하는 테스트 서버를 사용하세요. 인증 정보와 개인 키를 공유하지 마세요.
+영어 화면은 HibiScope 0.1.0-beta.4와 0.1.0-beta.5에서 예제 트래픽, 기기 상태와 가상 주소로 만들었습니다. 본인이 관리하는 테스트 서버를 사용하세요. 인증 정보와 개인 키를 공유하지 마세요.
 
 ## 설치
 
@@ -161,11 +165,21 @@ chmod u+x hibi_scope
 3. 처음에는 HTTPS 연결이 CONNECT 터널로 표시됩니다. 테스트할 호스트의 CONNECT 행을 선택하고 **응답 → 이 도메인만 검사**를 누릅니다. 로컬 개발 CA를 신뢰하기 전에 앱의 안내를 확인하세요. 페이지를 새로고침하면 헤더와 본문을 볼 수 있습니다. 인증서 고정을 사용하는 앱은 연결을 거부할 수 있습니다.
 4. 모든 검사 규칙을 지우려면 캡처 중에 **HTTPS 검사 중지**를 먼저 누르세요. **캡처 중지**를 누르면 이전 프록시 설정이 복원됩니다. 캡처만 중지하면 검사 규칙은 유지됩니다. CA 신뢰를 해제하려면 인증서 저장소에서 개발 CA를 따로 제거하세요.
 
+## 민감한 값이 있는 규칙 저장하기
+
+password나 accessToken 같은 필드명이 있으면 확인 창이 뜹니다. 이름만 검사하므로 값도 직접 확인하세요. **Cancel**은 편집기로 돌아갑니다. **Use this session only**를 선택하면 프로필을 바꾸거나 앱을 종료할 때 변경이 사라지고 저장된 원본은 유지됩니다. 다시 실행해도 남기려면 **Save anyway**를 선택하세요.
+
+규칙의 URL, 파일 경로, Content-Type, JSON Pointer와 치환 값은 암호화됩니다. 프로필 이름과 사용 여부는 암호화되지 않습니다. 기존 JSON 파일과 백업은 따로 보호하세요. 규칙 키와 MCP 토큰은 macOS 키체인, Windows 자격 증명 관리자 또는 Linux Secret Service에 별도로 보관합니다. 저장소가 잠겨 있으면 잠금을 풀고 앱을 다시 여세요. **키를 잃으면 DB만으로는 규칙을 복구할 수 없습니다.**
+
 ## AI 클라이언트 연결하기
 
-**설정 → AI (MCP)**에서 **로컬 MCP 서버 켜기**를 선택하고 **AI 연결 가이드**를 엽니다. Codex CLI 또는 Claude Code를 선택한 뒤 **등록 명령 복사**를 누르세요. macOS와 Linux에서는 Bash나 Zsh, Windows에서는 PowerShell로 실행하세요. Claude Code는 사용할 프로젝트 폴더에서 명령을 실행하세요. 클라이언트를 다시 시작합니다. `/mcp`에서 연결을 확인한 뒤 “HibiScope의 캡처 상태를 알려줘”라고 요청하세요.
+**Settings → AI (MCP) → Enable local MCP server**를 켜세요. 서버는 앱을 열 때마다 꺼져 있습니다. 켜면 읽기 전용으로 시작합니다. **Allow all connected clients**를 켜면 모든 연결 클라이언트가 캡처를 제어하고 저장된 규칙을 편집할 수 있습니다. 서버를 다시 켜거나 토큰을 재발급하면 읽기 전용으로 돌아갑니다. **127.0.0.1:9901**
 
-복사한 명령에는 재사용 가능한 토큰이 들어 있습니다. 토큰은 클라이언트 설정에 평문으로 저장됩니다. 명령을 채팅이나 공유 로그에 남기지 마세요. 연결한 클라이언트는 요청 요약을 읽고 캡처를 제어하며 디버그 규칙을 변경할 수 있습니다. 서버 주소는 `127.0.0.1:9901`이며 앱을 시작할 때마다 서버는 꺼져 있습니다. 서버를 다시 켜면 기존 등록을 사용할 수 있습니다. 토큰을 노출했다면 재발급하세요.
+기존 mcp.token 파일을 쓰던 클라이언트는 다시 등록하세요. **AI connection guide**에서 사용할 클라이언트를 선택하세요. Claude Code는 프로젝트 폴더에서 진행하세요. 기존 로컬 등록을 교체할 때만 먼저 **claude mcp remove --scope local hibiscope**를 실행하세요.
+
+**Copy registration command**로 복사한 명령을 Bash나 Zsh에서 실행하세요. Windows에서는 PowerShell을 사용하세요. 명령에는 토큰이 없습니다. 터미널에 **HibiScope token**이 표시되면 **Copy token**을 눌러 붙여넣고 Enter를 누르세요. 입력값은 보이지 않습니다.
+
+클라이언트 설정에는 토큰이 평문으로 남습니다. 클립보드 기록을 지우고 토큰을 공유하지 마세요. 클라이언트를 재시작하고 **/mcp**에서 hibiscope를 확인하세요. 토큰이 노출되면 재발급하고 다시 등록하세요.
 
 ## 업데이트와 파일 확인
 

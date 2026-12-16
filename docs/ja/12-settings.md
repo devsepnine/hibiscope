@@ -24,7 +24,7 @@ macOS パッケージ版は **Settings → Updates** で現在のバージョン
 
 ## 4. 検証用プロファイルを作る
 
-**Rules → Profiles** に Checkout QA と入力し **New empty profile** を押します。切り替え前に編集を保存またはキャンセルします。ルールと有効状態は個別に保存され、ネットワークシミュレーションは共通です。
+**Rules → Profiles** に Checkout QA と入力し **New empty profile** を押します。切り替え前に編集を保存またはキャンセルします。ルールと有効状態は個別に保存され、ネットワークシミュレーションは共通です。 ルールの URL、ファイルパス、Content-Type、JSON Pointer、置換値は暗号化されます。プロファイル名と有効状態は平文です。以前の JSON ファイルとバックアップは個別に保護してください。ルールの鍵と MCP トークンは macOS キーチェーン、Windows 資格情報マネージャー、Linux Secret Service に別々に保存します。ロックを解除してからアプリを開き直してください。**鍵を失うとデータベースだけでは復元できません。**
 
 ![検証用プロファイルを作る](../images/new-profile.png)
 

@@ -2,7 +2,7 @@
 
 [English](../en/01-start.md) · [한국어](../ko/01-start.md) · [日本語](../ja/01-start.md)
 
-운영체제에 맞는 설치 파일을 고른 뒤 캡처 버튼을 찾아봅니다. 예제는 영어 화면에 가상 쇼핑몰 데이터를 넣어 만들었습니다.
+**베타 5를 처음 실행하기 전에** 구버전으로 돌아갈 가능성이 있다면 앱을 종료하고 **debug-rules.sqlite3**를 안전한 곳에 복사하세요. 기존 규칙이 있으면 처음 열 때, 없으면 처음 저장할 때 DB가 형식 3으로 바뀝니다. 구버전에서는 변환된 DB를 열 수 없습니다. 운영체제에 맞는 설치 파일을 고른 뒤 캡처 버튼을 찾아봅니다. 예제는 영어 화면에 가상 쇼핑몰 데이터를 넣어 만들었습니다.
 
 [macOS](../../README.ko.md#install-macos) · [Windows](../../README.ko.md#install-windows) · [Linux](../../README.ko.md#install-linux) · [설치와 다운로드 검증](../../README.ko.md#verify)
 

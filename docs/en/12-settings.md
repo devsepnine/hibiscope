@@ -24,7 +24,7 @@ In the macOS package, **Settings → Updates** shows the installed version. Choo
 
 ## 4. Separate test scenarios
 
-Open **Rules → Profiles**, enter Checkout QA and select **New empty profile**. Save or cancel pending edits before switching. Rules and enabled states persist per profile. Network simulation is shared.
+Open **Rules → Profiles**, enter Checkout QA and select **New empty profile**. Save or cancel pending edits before switching. Rules and enabled states persist per profile. Network simulation is shared. HibiScope encrypts rule URLs, file paths, Content-Type, JSON Pointers and replacement values. Profile names and enabled states remain readable. Protect old JSON files and backups separately. The rule key and MCP token use separate entries in macOS Keychain, Windows Credential Manager or Linux Secret Service. If locked, unlock the store and reopen HibiScope. **Without the key, the database alone cannot restore rules.**
 
 ![Separate test scenarios](../images/new-profile.png)
 

@@ -6,6 +6,10 @@ HibiScope is a desktop HTTP and HTTPS debugging proxy. Capture a request, inspec
 
 **[Latest release · Downloads and release notes](https://github.com/devsepnine/hibiscope/releases)** · **[Web guide](https://devsepnine.github.io/hibiscope/#/en)**
 
+> **Before launching beta 5 for the first time**, quit HibiScope and copy **debug-rules.sqlite3** to a secure location if you might downgrade. HibiScope converts existing rules to format 3 on first open, or on first save if there are no rules. Older versions cannot open the converted database.
+
+macOS `~/Library/Application Support/hibi-proxy/` · Windows `%LOCALAPPDATA%\hibi-proxy\` · Linux `$XDG_CONFIG_HOME/hibi-proxy/` default `~/.config/hibi-proxy/`
+
 **[User guide](docs/en/README.md)** · [Capture the first request](docs/en/02-capture.md) · [Inspect HTTPS](docs/en/03-https.md) · [Change a JSON value](docs/en/06-rules.md) · [Replay and compare](docs/en/08-replay.md) · [Connect a phone to a Mac](docs/en/10-mobile.md) · [Connect an AI client](docs/en/11-mcp.md) · [Troubleshooting](docs/en/13-trouble.md)
 
 ![Read the workspace](docs/images/overview.png)
@@ -17,7 +21,7 @@ HibiScope is a desktop HTTP and HTTPS debugging proxy. Capture a request, inspec
 
 </details>
 
-These English screenshots use HibiScope 0.1.0-beta.4 with simulated traffic, device states and example addresses. Use a test server you control. Never share credentials or private keys.
+These English screenshots use HibiScope 0.1.0-beta.4 and 0.1.0-beta.5 with simulated traffic, device states and example addresses. Use a test server you control. Never share credentials or private keys.
 
 ## Installation
 
@@ -161,11 +165,21 @@ chmod u+x hibi_scope
 3. HTTPS initially appears as a CONNECT tunnel. For a test host, select its CONNECT row and choose **Response → Enable only this domain**. Review the prompt before trusting the local development CA. Reload the page to see headers and the body. Apps that pin certificates may reject inspection.
 4. To clear all inspection rules, choose **Stop HTTPS inspection** while capture is active. Then choose **Stop capture** to restore the previous proxy settings. Stopping capture alone preserves the rules. To withdraw trust, remove the development CA from your trust store separately.
 
+## Choose how long to keep a sensitive rule
+
+Field names like password or accessToken trigger a warning. Check values yourself because detection uses names only. **Cancel** returns to the editor. **Use this session only** discards changes when you switch profiles or quit, preserving the saved original. Choose **Save anyway** to keep changes after restart.
+
+HibiScope encrypts rule URLs, file paths, Content-Type, JSON Pointers and replacement values. Profile names and enabled states remain readable. Protect old JSON files and backups separately. The rule key and MCP token use separate entries in macOS Keychain, Windows Credential Manager or Linux Secret Service. If locked, unlock the store and reopen HibiScope. **Without the key, the database alone cannot restore rules.**
+
 ## Connect an AI client
 
-In **Settings → AI (MCP)**, enable the local MCP server and open **AI connection guide**. Choose Codex CLI or Claude Code, then **Copy registration command**. Use Bash or Zsh on macOS and Linux, or PowerShell on Windows. For Claude Code, run the command in your project folder. Restart the client and check `/mcp`. Ask the client to report the HibiScope capture status.
+Turn on **Settings → AI (MCP) → Enable local MCP server**. The server starts disabled at each app launch. Access starts read-only. **Allow all connected clients** lets every connected client control capture and edit saved rules. Restarting the server or regenerating the token restores read-only access. **127.0.0.1:9901**
 
-The copied command contains a reusable token. Client settings store it in plain text. Keep the command out of chats and shared logs. A connected client can read request summaries, control capture and change debug rules. The server uses `127.0.0.1:9901` and starts disabled each time you launch HibiScope. Reuse the registration after enabling it again. Rotate the token if exposed.
+Re-register clients that used the old mcp.token file. Choose your client in **AI connection guide**. For Claude Code, work in the project folder. Only when replacing an existing local registration, first run **claude mcp remove --scope local hibiscope**.
+
+Run the command from **Copy registration command** in Bash or Zsh, or PowerShell on Windows. The command contains no token. At the **HibiScope token** prompt, select **Copy token**, paste it into the terminal and press Enter. Input stays hidden.
+
+Client settings store the token in plain text. Clear clipboard history and keep the token private. Restart the client and check for hibiscope in **/mcp**. If exposed, regenerate the token and register again.
 
 ## Updates and verification
 
