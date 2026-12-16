@@ -8,54 +8,117 @@ HibiScope はデスクトップ向けの HTTP・HTTPS デバッグプロキシ�
 
 ## インストール
 
+お使いの OS に合わせて、インストール方法を **1 つだけ** 選んでください。コマンドは 1 行ずつ貼り付けて Enter を押し、完了を待ちます。エラーが出たら次に進まないでください。
+
 ### macOS · Apple Silicon と Intel
 
-Homebrew がない場合は、ターミナルで [Homebrew の公式手順](https://brew.sh/)に従ってインストールしてください。Homebrew を使わない場合は、コマンドを省略して下の `.pkg` を使ってください。
+1. 画面左上の **Apple メニュー → この Mac について** を開きます。macOS 13 以降であることを確認し、**チップ** または **プロセッサ** を探します。
+2. **Apple M** の後に数字がある場合は [HibiScope-arm64.pkg](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/HibiScope-arm64.pkg)、**Intel** と表示される場合は [HibiScope-x86_64.pkg](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/HibiScope-x86_64.pkg) をダウンロードします。
+3. [ファイルを確認](#verify)してから **Finder → ダウンロード** で .pkg ファイルをダブルクリックします。画面に従ってアプリとシステムプロキシ用のヘルパーをインストールします。管理者の承認が必要です。
+
+このベータ版には Developer ID 署名と Apple の公証がありません。開発元を確認できないと表示されたら、先に [Apple の案内](https://support.apple.com/ja-jp/102445) をお読みください。マルウェアやファイルの破損に関する警告が出たら実行しないでください。
+
+<details>
+<summary>Homebrew でインストールする場合</summary>
+
+**Command + Space** を押し、**ターミナル** を検索して開きます。Homebrew がない場合は [公式手順](https://brew.sh/) に従って先にインストールします。
 
 macOS 13 以降で Homebrew Cask を使うと、アプリケーションフォルダに HibiScope が追加され、システムプロキシ用のヘルパーが登録されます。インストールには管理者の承認が必要です。
 
 **Beta 1 の Formula をお使いの場合**は、キャプチャを停止してアプリを終了し、`brew uninstall --formula hibiscope` を実行してから Cask をインストールしてください。
 
+Homebrew が `devsepnine/brew` の HibiScope Cask を信頼するかどうか確認することがあります。提供元を信頼できる場合は、最初のコマンドを一度だけ実行して HibiScope Cask のみを信頼するように設定してください。続いて、2 番目のコマンドでインストールしてください。
+
 ```bash
+brew trust --cask devsepnine/brew/hibiscope
 brew install --cask devsepnine/brew/hibiscope
 ```
 
-手動でインストールする場合は、Mac に合ったパッケージを選んでください。 [Apple Silicon](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/HibiScope-arm64.pkg) · [Intel](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/HibiScope-x86_64.pkg)
+</details>
 
-Spotlight で **HibiScope** を検索して起動し、**設定**でヘルパーの状態を確認してください。単体の実行ファイル `hibi_scope-macos-universal` にはヘルパーが含まれません。ベータ版は Developer ID による署名と Apple の公証を受けていません。
+**起動する** · **Command + Space** を押し、**HibiScope** を検索して Return を押します。**設定** でヘルパーの状態を確認します。単体の実行ファイル `hibi_scope-macos-universal` にヘルパーは含まれません。
 
 ### Windows · x64
 
-Scoop がない場合は、一般ユーザー権限で PowerShell を開き、[Scoop の公式手順](https://scoop.sh/)に従ってインストールしてください。Scoop を使わない場合は、コマンドを省略して下の `.exe` をダウンロードしてください。
+1. **スタート → 設定 → システム → バージョン情報** の **システムの種類** で、64 ビット OS と x64 ベースのプロセッサであることを確認します。
+2. [hibi_scope-windows-x64.exe](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibi_scope-windows-x64.exe) をダウンロードし、[ファイルを確認](#verify)します。**エクスプローラー → ダウンロード** でファイルをダブルクリックすると起動します。次回もこのファイルを使うので削除しないでください。
 
-すでに `hibi` バケットを使っている場合は、最初のコマンドを省略してください。インストール後はスタートメニューからも **HibiScope** を起動できます。実行ファイルに Authenticode 署名はありません。
+このベータ版には Authenticode 署名がありません。SmartScreen の警告が出たら、ダウンロード元とファイルの検証結果を確認します。不安がある場合や Windows が脅威を検出した場合は実行しないでください。
+
+<details>
+<summary>Scoop でインストールしてスタートメニューに追加する場合</summary>
+
+スタートメニューで **PowerShell** を検索し、一般ユーザーとして開きます。Scoop がなければ [公式手順](https://scoop.sh/) に従ってインストールします。配布元の追加には Git が必要です。`git --version` でバージョンが表示されたら次のインストールコマンドは不要です。 PowerShell で `git` が見つからないと表示されたら、次のコマンドを実行します。
+
+```powershell
+scoop install git
+```
+
+HibiScope の配布元を `hibi` という名前で一度だけ登録します。`scoop bucket list` で `hibi` の URL が下記と同じならこのコマンドは不要です。異なる場合はインストールを中断し、配布元を確認してください。
 
 ```powershell
 scoop bucket add hibi https://github.com/devsepnine/scoop-bucket
+```
+
+次のコマンドでインストールして起動します。次回からはスタートメニューで **HibiScope** を検索して開けます。
+
+```powershell
 scoop install hibi/hibiscope
 hibiscope
 ```
 
-[Windows 用の実行ファイル](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibi_scope-windows-x64.exe)を直接ダウンロードすることもできます。
+</details>
 
 ### Linux · x64
 
-アプリケーションメニューから **HibiScope** を起動するには、ディストリビューションに合ったインストーラを一つ選びます。インストールの前にファイルを検証してください。
+**設定 → 情報** で OS とバージョンを確認します。**Ubuntu は .deb**、**Fedora は .rpm** をダウンロードします。[ファイルを確認](#verify)したら、ファイルのあるフォルダーの空白部分を右クリックし、**端末で開く** を選びます。お使いの OS に合うコマンドだけを実行してください。
 
 | ディストリビューション | インストーラ | 単体の実行ファイル |
 | --- | --- | --- |
 | Ubuntu 24.04 | [.deb](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope_0.1.0-beta.2-1_ubuntu24.04_amd64.deb) · [.run](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope-ubuntu-24.04-x64.run) | [hibi_scope-ubuntu-24.04-x64](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibi_scope-ubuntu-24.04-x64) |
 | Fedora 45 | [.rpm](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope-0.1.0.beta.2-1.fc45.x86_64.rpm) · [.run](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope-fedora-45-x64.run) | [hibi_scope-fedora-45-x64](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibi_scope-fedora-45-x64) |
 
-`.run` を使う場合は `chmod u+x` で実行権限を付け、一般ユーザーとして実行してください。単体の実行ファイルは名前を変更する前に検証してください。
+**Ubuntu 24.04**
 
-インストールせずに使う場合は、単体の実行ファイルをダウンロードし、使い続けるフォルダーに移動して `hibi_scope` に名前を変更します。そのフォルダーで以下を実行してください。2 番目のコマンドは自分のアプリメニューに登録する場合のみ必要です。
+```bash
+sudo apt install ./hibiscope_0.1.0-beta.2-1_ubuntu24.04_amd64.deb
+```
+
+**Fedora 45**
+
+```bash
+sudo dnf install ./hibiscope-0.1.0.beta.2-1.fc45.x86_64.rpm
+```
+
+パスワードを求められたらログインパスワードを入力し、Enter を押します。入力中は何も表示されないことがあります。内容を確認してインストールを承認し、アプリメニューで **HibiScope** を検索して起動します。
+
+<details>
+<summary>その他の方法 · .run または単体の実行ファイル</summary>
+
+.run ファイルを [検証](#verify)し、そのフォルダーで端末を開きます。お使いの OS に合う 2 行を **sudo を付けずに** 実行します。必要なときにインストーラーが管理者の承認を求めます。
+
+**Ubuntu 24.04**
+
+```bash
+chmod u+x hibiscope-ubuntu-24.04-x64.run
+./hibiscope-ubuntu-24.04-x64.run
+```
+
+**Fedora 45**
+
+```bash
+chmod u+x hibiscope-fedora-45-x64.run
+./hibiscope-fedora-45-x64.run
+```
+
+インストールせずに使う場合は、名前を変更する前に [単体の実行ファイルを検証](#verify)します。保存先に移して名前を `hibi_scope` に変更し、そのフォルダーで次のコマンドを実行します。アプリメニューにも追加する場合はアプリを終了してから `./hibi_scope --install-desktop-entry` を実行します。
 
 ```bash
 chmod u+x hibi_scope
-./hibi_scope --install-desktop-entry
 ./hibi_scope
 ```
+
+</details>
 
 ## 最初のリクエストをキャプチャする
 
@@ -74,14 +137,40 @@ chmod u+x hibi_scope
 
 更新前にキャプチャを停止し、アプリを終了してください。Homebrew Cask では `brew update && brew upgrade --cask hibiscope`、Scoop では `scoop update` に続けて `scoop update hibiscope` を実行します。macOS でパッケージを手動でインストールした場合は、新しいパッケージでアプリとヘルパーを一緒に更新してください。 Linux では新しいパッケージをインストールするか、単体の実行ファイルを置き換えます。アプリ内の更新確認は正式版のみが対象です。
 
-単体の実行ファイルと macOS インストーラには、同じリリースの [`hibiscope.json`](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope.json) と [`hibiscope.json.minisig`](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope.json.minisig) を使います。[minisign.pub](minisign.pub) で署名を検証し、ファイルの SHA-256 を `assets` の該当する値と照合してください。以下は Ubuntu 用の実行ファイルの例です。
+<a name="verify"></a>
+
+### ダウンロードしたファイルを確認する
+
+[Minisign 公式サイト](https://jedisct1.github.io/minisign/) から OS に合うツールを入手してインストールします。Mac で Homebrew を使う場合は `brew install minisign` でインストールできます。[minisign.pub](minisign.pub) を開き、**Download raw file** で公開鍵を保存します。公開鍵、ダウンロードしたアプリ、該当する下記の 2 ファイルを元の名前のまま同じフォルダーに置きます。
+
+Windows ではエクスプローラーのアドレスバーに `powershell` と入力して Enter を押します。Mac ではターミナルに `cd` と空白を 1 つ入力し、フォルダーをドラッグして Return を押します。Linux ではそのフォルダーで端末を開きます。
+
+`minisign -v` でバージョンを確認します。Windows でコマンドが見つからない場合は、ダウンロードした圧縮ファイルから `minisign.exe` を取り出して検証対象と同じフォルダーに置きます。検証コマンドの先頭の `minisign` を `.\minisign.exe` に置き換えてください。
+
+#### macOS のパッケージと各 OS の単体の実行ファイル
+
+[hibiscope.json](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope.json) · [hibiscope.json.minisig](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope.json.minisig)
 
 ```bash
 minisign -V -H -p minisign.pub -m hibiscope.json -x hibiscope.json.minisig
-sha256sum hibi_scope-ubuntu-24.04-x64
 ```
 
-`.deb`、`.rpm`、`.run` の場合は、同じリリースの [`linux-SHA256SUMS`](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/linux-SHA256SUMS) と [`linux-SHA256SUMS.minisig`](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/linux-SHA256SUMS.minisig) をダウンロードしてください。ダウンロード先で次のコマンドを実行し、対象ファイルに `OK` と表示されることを確認します。
+Minisign で署名が有効と確認できたら、ファイルに合うコマンドを 1 つ実行します。テキストエディターで `hibiscope.json` を開き、`assets` からファイル名を探します。横の SHA-256 値と結果の 64 文字を大文字と小文字を区別せずに照合します。署名を確認できない場合や値が異なる場合は実行しないでください。
+
+| ファイル | コマンド |
+| --- | --- |
+| `HibiScope-arm64.pkg` | `shasum -a 256 HibiScope-arm64.pkg` |
+| `HibiScope-x86_64.pkg` | `shasum -a 256 HibiScope-x86_64.pkg` |
+| `hibi_scope-windows-x64.exe` | `(Get-FileHash -Algorithm SHA256 .\hibi_scope-windows-x64.exe).Hash` |
+| `hibi_scope-macos-universal` | `shasum -a 256 hibi_scope-macos-universal` |
+| `hibi_scope-ubuntu-24.04-x64` | `sha256sum hibi_scope-ubuntu-24.04-x64` |
+| `hibi_scope-fedora-45-x64` | `sha256sum hibi_scope-fedora-45-x64` |
+
+#### Linux · .deb, .rpm, .run
+
+[linux-SHA256SUMS](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/linux-SHA256SUMS) · [linux-SHA256SUMS.minisig](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/linux-SHA256SUMS.minisig)
+
+最初のコマンドで署名が有効と確認できた場合のみ、次のコマンドを実行します。ダウンロードしたファイル名の横に `OK` が表示された場合のみインストールしてください。
 
 ```bash
 minisign -V -H -p minisign.pub -m linux-SHA256SUMS -x linux-SHA256SUMS.minisig

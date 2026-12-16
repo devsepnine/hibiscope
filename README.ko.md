@@ -8,54 +8,117 @@ HibiScope는 데스크톱용 HTTP·HTTPS 디버깅 프록시입니다. 요청과
 
 ## 설치
 
+사용 중인 운영체제에서 **한 가지 방법만** 선택하세요. 명령은 한 줄씩 복사해 붙여 넣고 Enter를 누르세요. 실행이 끝나면 다음 줄로 넘어가고, 오류가 나오면 멈추세요.
+
 ### macOS · Apple Silicon 및 Intel
 
-Homebrew가 없다면 터미널에서 [Homebrew 공식 안내](https://brew.sh/)에 따라 설치하세요. Homebrew 없이 설치하려면 명령을 건너뛰고 아래 `.pkg` 파일을 사용하세요.
+1. 화면 왼쪽 위 **Apple 메뉴 → 이 Mac에 관하여**를 여세요. macOS 13 이상인지 확인하고 **칩** 또는 **프로세서** 항목을 찾으세요.
+2. **Apple M** 뒤에 숫자가 보이면 [HibiScope-arm64.pkg](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/HibiScope-arm64.pkg)를, **Intel**이 보이면 [HibiScope-x86_64.pkg](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/HibiScope-x86_64.pkg)를 받으세요.
+3. [파일을 확인](#verify)한 뒤 **Finder → 다운로드**에서 .pkg 파일을 두 번 클릭하세요. 화면 안내에 따라 앱과 시스템 프록시 설정을 돕는 헬퍼를 설치하려면 관리자 승인이 필요합니다.
+
+이 베타는 Developer ID 서명과 Apple 공증을 받지 않았습니다. 개발자를 확인할 수 없다는 경고가 뜨면 [Apple 안내](https://support.apple.com/ko-kr/102445)를 먼저 읽으세요. 악성 소프트웨어나 파일 손상 경고가 뜨면 실행하지 마세요.
+
+<details>
+<summary>Homebrew로 설치하려면 펼치세요</summary>
+
+**Command + Space**를 누르고 **터미널**을 검색해 여세요. Homebrew가 없다면 [공식 안내](https://brew.sh/)에 따라 먼저 설치하세요.
 
 macOS 13 이상에서 Homebrew Cask를 설치하면 응용 프로그램 폴더에 HibiScope가 추가되고 시스템 프록시 헬퍼가 등록됩니다. 설치할 때 관리자 승인이 필요합니다.
 
 **Beta 1 Formula 사용자**는 캡처를 중지하고 앱을 종료한 뒤 `brew uninstall --formula hibiscope`를 실행하세요. 그다음 아래 명령으로 Cask를 설치하세요.
 
+Homebrew가 `devsepnine/brew` 저장소의 HibiScope Cask를 신뢰할지 물을 수 있습니다. 이 출처를 신뢰한다면 첫 번째 명령을 한 번만 실행해 HibiScope Cask만 신뢰하도록 설정하세요. 이어서 두 번째 명령으로 설치하세요.
+
 ```bash
+brew trust --cask devsepnine/brew/hibiscope
 brew install --cask devsepnine/brew/hibiscope
 ```
 
-직접 설치하려면 Mac에 맞는 패키지를 선택하세요. [Apple Silicon](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/HibiScope-arm64.pkg) · [Intel](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/HibiScope-x86_64.pkg)
+</details>
 
-Spotlight에서 **HibiScope**를 검색해 실행하고 **설정**에서 헬퍼 설치 상태를 확인하세요. 단일 실행 파일 `hibi_scope-macos-universal`에는 헬퍼가 없습니다. 베타는 Developer ID 서명과 Apple 공증을 거치지 않았습니다.
+**실행하기** · **Command + Space**를 누르고 **HibiScope**를 검색한 뒤 Return을 누르세요. **설정**에서 헬퍼 설치 상태를 확인하세요. 단일 실행 파일 `hibi_scope-macos-universal`에는 헬퍼가 없습니다.
 
 ### Windows · x64
 
-Scoop이 없다면 일반 사용자 권한으로 PowerShell을 열고 [Scoop 공식 안내](https://scoop.sh/)에 따라 설치하세요. Scoop 없이 실행하려면 명령을 건너뛰고 아래 `.exe` 파일을 내려받으세요.
+1. **시작 → 설정 → 시스템 → 정보**에서 **시스템 종류**를 확인하세요. 64비트 운영 체제와 x64 기반 프로세서가 표시되는 PC용입니다.
+2. [hibi_scope-windows-x64.exe](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibi_scope-windows-x64.exe) 파일을 받고 [파일을 확인](#verify)하세요. **파일 탐색기 → 다운로드**에서 파일을 두 번 클릭하면 바로 실행됩니다. 다음에도 이 파일로 실행하므로 지우지 마세요.
 
-이미 `hibi` 버킷을 사용하면 첫 명령을 건너뛰세요. 설치 후 시작 메뉴에서도 **HibiScope**를 열 수 있습니다. 실행 파일에는 Authenticode 서명이 없습니다.
+이 베타에는 Windows에서 게시자를 확인하는 Authenticode 서명이 없습니다. SmartScreen 경고가 뜨면 다운로드 출처와 파일 검증 결과를 확인하세요. 확신이 없거나 Windows가 위협을 감지했다면 실행하지 마세요.
+
+<details>
+<summary>시작 메뉴에 추가하려면 Scoop으로 설치하세요</summary>
+
+시작 메뉴에서 **PowerShell**을 검색해 일반 사용자로 여세요. Scoop이 없다면 [공식 안내](https://scoop.sh/)에 따라 설치하세요. 설치 파일을 찾을 저장소를 추가하려면 Git이 필요합니다. `git --version`을 입력해 버전이 나오면 아래 설치 명령은 건너뛰세요. PowerShell에서 `git`을 찾을 수 없다고 나오면 아래 명령을 실행하세요.
+
+```powershell
+scoop install git
+```
+
+HibiScope 배포 저장소를 `hibi`라는 이름으로 한 번만 등록하세요. `scoop bucket list`에서 `hibi` 주소가 아래와 같으면 이 명령을 건너뛰세요. 주소가 다르면 설치를 멈추고 출처를 확인하세요.
 
 ```powershell
 scoop bucket add hibi https://github.com/devsepnine/scoop-bucket
+```
+
+아래 명령으로 설치하고 실행하세요. 다음부터는 시작 메뉴에서 **HibiScope**를 검색해 여세요.
+
+```powershell
 scoop install hibi/hibiscope
 hibiscope
 ```
 
-[Windows 실행 파일](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibi_scope-windows-x64.exe)을 직접 내려받아 실행할 수도 있습니다.
+</details>
 
 ### Linux · x64
 
-앱 메뉴에서 **HibiScope**를 검색해 실행하려면 배포판에 맞는 설치 파일 하나를 선택하세요. 설치 전에 다운로드한 파일을 검증하세요.
+**설정 → 정보**에서 운영체제와 버전을 확인하세요. **Ubuntu는 .deb**, **Fedora는 .rpm**을 받으세요. [파일을 확인](#verify)한 뒤 파일이 있는 폴더의 빈 곳을 마우스 오른쪽 버튼으로 클릭하고 **터미널에서 열기**를 선택하세요. 아래에서 내 운영체제에 맞는 명령 하나만 실행하세요.
 
 | 배포판 | 설치 파일 | 단일 실행 파일 |
 | --- | --- | --- |
 | Ubuntu 24.04 | [.deb](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope_0.1.0-beta.2-1_ubuntu24.04_amd64.deb) · [.run](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope-ubuntu-24.04-x64.run) | [hibi_scope-ubuntu-24.04-x64](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibi_scope-ubuntu-24.04-x64) |
 | Fedora 45 | [.rpm](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope-0.1.0.beta.2-1.fc45.x86_64.rpm) · [.run](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope-fedora-45-x64.run) | [hibi_scope-fedora-45-x64](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibi_scope-fedora-45-x64) |
 
-`.run` 설치 파일은 `chmod u+x`로 실행 권한을 부여한 뒤 일반 사용자로 실행하세요. 단일 실행 파일은 이름을 변경하기 전에 검증하세요.
+**Ubuntu 24.04**
 
-설치 없이 사용하려면 단일 실행 파일을 내려받으세요. 계속 사용할 폴더로 옮기고 이름을 `hibi_scope`로 바꾸세요. 그 폴더에서 아래 명령을 실행합니다. 두 번째 명령은 현재 사용자의 앱 메뉴에 등록할 때만 필요합니다.
+```bash
+sudo apt install ./hibiscope_0.1.0-beta.2-1_ubuntu24.04_amd64.deb
+```
+
+**Fedora 45**
+
+```bash
+sudo dnf install ./hibiscope-0.1.0.beta.2-1.fc45.x86_64.rpm
+```
+
+암호를 묻는다면 로그인 암호를 입력하고 Enter를 누르세요. 입력하는 동안 화면에 아무것도 표시되지 않을 수 있습니다. 설치 내용을 확인하고 승인한 뒤 앱 메뉴에서 **HibiScope**를 검색해 실행하세요.
+
+<details>
+<summary>다른 방법으로 설치하기 · .run 또는 단일 실행 파일</summary>
+
+.run 파일은 [검증](#verify) 후 해당 폴더에서 터미널을 여세요. 내 운영체제에 해당하는 두 줄을 **sudo 없이** 실행하세요. 설치 프로그램이 필요한 시점에 관리자 승인을 요청합니다.
+
+**Ubuntu 24.04**
+
+```bash
+chmod u+x hibiscope-ubuntu-24.04-x64.run
+./hibiscope-ubuntu-24.04-x64.run
+```
+
+**Fedora 45**
+
+```bash
+chmod u+x hibiscope-fedora-45-x64.run
+./hibiscope-fedora-45-x64.run
+```
+
+설치 없이 실행하려면 이름을 바꾸기 전에 [단일 실행 파일을 확인](#verify)하세요. 계속 사용할 폴더로 옮겨 이름을 `hibi_scope`로 바꾼 뒤 그 폴더에서 아래 명령을 실행하세요. 앱 메뉴에도 추가하려면 앱을 종료한 후 `./hibi_scope --install-desktop-entry`를 실행하세요.
 
 ```bash
 chmod u+x hibi_scope
-./hibi_scope --install-desktop-entry
 ./hibi_scope
 ```
+
+</details>
 
 ## 첫 요청 캡처하기
 
@@ -74,14 +137,40 @@ chmod u+x hibi_scope
 
 업데이트 전에 캡처를 중지하고 앱을 종료하세요. Homebrew Cask는 `brew update && brew upgrade --cask hibiscope`, Scoop은 `scoop update` 후 `scoop update hibiscope`를 실행하세요. macOS에서 패키지로 직접 설치했다면 새 패키지를 실행해 앱과 헬퍼를 함께 업데이트하세요. Linux에서는 새 패키지를 설치하거나 단일 실행 파일을 교체하세요. 앱 내 업데이트 확인은 정식 버전만 조회합니다.
 
-단일 실행 파일과 macOS 설치판은 같은 릴리스의 [`hibiscope.json`](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope.json)과 [`hibiscope.json.minisig`](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope.json.minisig)를 함께 받으세요. [minisign.pub](minisign.pub)로 서명을 검증한 뒤 파일의 SHA-256을 `assets`의 해당 값과 비교하세요. 아래 예시는 Ubuntu 단일 실행 파일을 사용합니다.
+<a name="verify"></a>
+
+### 다운로드한 파일 확인하기
+
+[Minisign 공식 사이트](https://jedisct1.github.io/minisign/)에서 운영체제에 맞는 도구를 받아 설치하세요. Mac에서 Homebrew를 쓴다면 `brew install minisign`으로 설치할 수 있습니다. [minisign.pub](minisign.pub)를 열고 **Download raw file** 버튼으로 공개키를 받으세요. 공개키와 설치할 파일, 아래에서 내 경우에 해당하는 두 파일을 이름을 바꾸지 않고 같은 폴더에 두세요.
+
+Windows에서는 파일 탐색기의 주소 표시줄에 `powershell`을 입력하고 Enter를 누르세요. Mac에서는 터미널에 `cd`와 공백 하나를 입력하고 해당 폴더를 터미널로 끌어 놓은 뒤 Return을 누르세요. Linux에서는 해당 폴더에서 터미널을 여세요.
+
+`minisign -v`로 버전이 표시되는지 확인하세요. Windows에서 명령을 찾을 수 없다면 받은 압축 파일에서 `minisign.exe`를 꺼내 확인할 파일과 같은 폴더에 넣으세요. 아래 검증 명령 맨 앞의 `minisign`을 `.\minisign.exe`로 바꿔 실행하세요.
+
+#### macOS 설치 파일과 모든 운영체제의 단일 실행 파일
+
+[hibiscope.json](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope.json) · [hibiscope.json.minisig](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/hibiscope.json.minisig)
 
 ```bash
 minisign -V -H -p minisign.pub -m hibiscope.json -x hibiscope.json.minisig
-sha256sum hibi_scope-ubuntu-24.04-x64
 ```
 
-`.deb`, `.rpm`, `.run` 파일은 같은 릴리스의 [`linux-SHA256SUMS`](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/linux-SHA256SUMS)와 [`linux-SHA256SUMS.minisig`](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/linux-SHA256SUMS.minisig)를 함께 받으세요. 다운로드 폴더에서 두 명령을 실행한 뒤 해당 파일 이름 옆에 `OK`가 표시되는지 확인하세요.
+Minisign이 서명이 유효하다고 표시하면 파일에 맞는 명령 하나를 실행하세요. 메모장 같은 텍스트 편집기로 `hibiscope.json`을 열고 `assets`에서 파일 이름을 찾으세요. 옆의 SHA-256 값과 명령 결과 64자리가 대소문자를 제외하고 모두 같아야 합니다. 서명 확인에 실패하거나 값이 다르면 실행하지 마세요.
+
+| 파일 | 명령 |
+| --- | --- |
+| `HibiScope-arm64.pkg` | `shasum -a 256 HibiScope-arm64.pkg` |
+| `HibiScope-x86_64.pkg` | `shasum -a 256 HibiScope-x86_64.pkg` |
+| `hibi_scope-windows-x64.exe` | `(Get-FileHash -Algorithm SHA256 .\hibi_scope-windows-x64.exe).Hash` |
+| `hibi_scope-macos-universal` | `shasum -a 256 hibi_scope-macos-universal` |
+| `hibi_scope-ubuntu-24.04-x64` | `sha256sum hibi_scope-ubuntu-24.04-x64` |
+| `hibi_scope-fedora-45-x64` | `sha256sum hibi_scope-fedora-45-x64` |
+
+#### Linux · .deb, .rpm, .run
+
+[linux-SHA256SUMS](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/linux-SHA256SUMS) · [linux-SHA256SUMS.minisig](https://github.com/devsepnine/hibiscope/releases/download/v0.1.0-beta.2/linux-SHA256SUMS.minisig)
+
+첫 명령에서 서명이 유효하다고 확인된 경우에만 두 번째 명령을 실행하세요. 받은 파일 이름 옆에 `OK`가 표시될 때만 설치하세요.
 
 ```bash
 minisign -V -H -p minisign.pub -m linux-SHA256SUMS -x linux-SHA256SUMS.minisig
