@@ -2,7 +2,7 @@
 
 [English](../en/10-mobile.md) · [한국어](../ko/10-mobile.md) · [日本語](../ja/10-mobile.md)
 
-Use macOS and a test phone on the same trusted private IPv4 network. The addresses below are examples.
+Connect your Mac and test phone to the same trusted private IPv4 network. The addresses, QR codes and certificate fingerprints below are examples. For HTTPS inspection, scan only the QR code shown in HibiScope on your own Mac.
 
 ## 1. Enable mobile access
 

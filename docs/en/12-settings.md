@@ -6,25 +6,24 @@ Choose the interface language and theme, check your version and keep test rules 
 
 ## 1. Set your workspace
 
-Go to **Settings → Appearance**. Select English, 한국어 or 日本語, or use System. Choose Light, Dark or System for the theme. The screenshots use English and Dark.
+Go to **Settings → Appearance**. Select English, 한국어 or 日本語, or use System. Choose Light, Dark or System for the theme. The screenshots use English and the Light theme.
 
 ![Set your workspace](../images/settings.png)
 
 ## 2. Decide what closing does
 
-With **Hide to tray**, closing the window can leave capture running. Choose **Show HibiScope** from the tray to return. On macOS the system tints the menu bar symbol. Use **Stop capture** before quitting.
+With **Hide to tray**, closing the window can leave capture running. Choose **Show HibiScope** from the tray to return. On macOS the system tints the menu bar symbol. Select the red square to stop capture before quitting.
 
 ![Decide what closing does](../images/tray.png)
 
 ## 3. Check for a newer version · Upgrade
 
 Open **Settings → Updates** to see your installed version. On a beta, **Check for updates** looks for newer signed betas and stable releases. Stable builds check only stable releases. Linux DEB and RPM packages skip in-app checks. Get the new package from GitHub Releases.\
-**macOS · Homebrew** · Stop capture and quit HibiScope. Check the cask version in Terminal.
+**macOS · Homebrew** · Version 0.1.0-beta.10 is an example. When an update appears, use the upper **Copy command** button to copy the version check and run it in Terminal.
 ```bash
-brew update
-brew info --cask hibiscope
+brew update && brew info --cask hibiscope
 ```
-Run the next command only if the cask version matches the version shown in the update notice. If they differ, get the .pkg for the advertised version from GitHub Releases.
+If the cask version matches the update notice, use the lower **Copy command** button to copy the upgrade command. Stop capture and quit HibiScope before running it. If the versions differ, get the .pkg for the advertised version from GitHub Releases.
 ```bash
 brew upgrade --cask hibiscope
 ```
@@ -36,7 +35,7 @@ scoop update hibiscope
 The macOS installer edition shows the new version and installation instructions. If you installed manually, download the .pkg for your Mac from GitHub Releases to update the app and helper together.\
 For a standalone executable, use **Update now**. Save any captures you need before restarting, as restarting clears the capture history.
 
-![Check for a newer version](../images/updates.png)
+![Copy the version check and upgrade commands in the macOS installer edition](../images/updates.png)
 
 ## 4. Separate test scenarios
 

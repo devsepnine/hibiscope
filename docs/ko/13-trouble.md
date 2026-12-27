@@ -12,7 +12,7 @@
 
 ## 2. CONNECT만 보이거나 인증서 오류가 날 때
 
-검사 도메인, 인증서 신뢰 상태와 **HTTPS inspection exclusions**를 확인합니다. 제외 목록이 우선입니다. 앱이 검사를 거부하면 인증서 고정 기능은 유지하고 해당 호스트를 제외한 뒤 다시 연결하세요. *.example.com은 example.com 자체를 포함하지 않습니다.
+검사 도메인, 인증서 신뢰 상태와 **HTTPS inspection exclusions**를 확인합니다. 제외 목록이 우선입니다. 앱이 검사를 거부하면 인증서 고정 기능은 유지하고 해당 호스트를 제외한 뒤 다시 연결하세요. *.example.com은 example.com 자체를 포함하지 않습니다. 개발 서버의 인증서를 검증할 때는 시스템이 신뢰하는 CA도 사용합니다. 별도 CA가 필요하면 캡처를 중지하고 **Settings → Upstream CA**에 해당 PEM 파일을 지정한 뒤 다시 시작하세요.
 
 ![CONNECT만 보이거나 인증서 오류가 날 때](../images/exclude.png)
 

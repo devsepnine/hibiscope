@@ -30,7 +30,7 @@ GET 행을 고르고 양쪽에서 **Headers**를 누릅니다. 요청의 Accept�
 
 ## 5. 캡처 원문 확인하기
 
-캡처된 내용을 보려면 **Raw**를 선택합니다. 지원하는 형식은 **Preview**로 볼 수 있습니다. 해석에 실패하면 Content-Encoding과 잘림 표시를 확인하세요.
+캡처된 내용을 보려면 **Raw**를 선택합니다. 지원하는 형식은 **Headers → More views**로 볼 수 있습니다. 해석에 실패하면 Content-Encoding과 잘림 표시를 확인하세요.
 
 ![캡처 원문 확인하기](../images/raw.png)
 

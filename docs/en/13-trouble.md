@@ -12,7 +12,7 @@ Clear the filters and select **All traffic**. Check the browser’s proxy except
 
 ## 2. Only CONNECT or a certificate error
 
-Check domain rules, trust and **HTTPS inspection exclusions**. Exclusions take priority. If a client rejects inspection, exclude that host and reconnect. Leave certificate pinning intact. A wildcard such as *.example.com does not cover example.com itself.
+Check domain rules, trust and **HTTPS inspection exclusions**. Exclusions take priority. If a client rejects inspection, exclude that host and reconnect. Leave certificate pinning intact. A wildcard such as *.example.com does not cover example.com itself. HibiScope also uses system trust when validating a development server certificate. For an additional CA, stop capture, set **Settings → Upstream CA** to its PEM file and restart capture.
 
 ![Only CONNECT or a certificate error](../images/exclude.png)
 

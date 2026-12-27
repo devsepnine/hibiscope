@@ -6,7 +6,7 @@ Pause one matching exchange to check what goes in or out. Keep the client open w
 
 ## 1. Choose the stage
 
-Select a captured row. Choose **Breakpoint** on the Request side to pause before sending, or on the Response side to pause before delivery to the client. You can also open **Rules → Add rule**.
+Select a captured row. Choose **Break** on the Request side to pause before sending, or on the Response side to pause before delivery to the client. You can also open **Rules → Add rule**.
 
 ![Choose the stage](../images/rules.png)
 

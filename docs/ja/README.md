@@ -2,7 +2,7 @@
 
 [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md)
 
-英語の画面例は架空の通信、端末の状態、アドレスを使って作成しました。自分で管理する検証サーバーを使い、認証情報と秘密鍵は共有しないでください。
+画面例は HibiScope 0.1.0-beta.9 の英語表示と Light テーマを使用しています。通信、端末の状態、アドレスは架空のものです。自分で管理する検証サーバーを使い、認証情報と秘密鍵は共有しないでください。
 
 **[macOS · Homebrew · 推奨](../../README.ja.md#install-macos)** · **[Windows · Scoop · 推奨](../../README.ja.md#install-windows)** · [Linux](../../README.ja.md#install-linux) · [インストールとダウンロードの検証](../../README.ja.md#verify)
 

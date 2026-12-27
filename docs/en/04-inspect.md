@@ -30,7 +30,7 @@ Return to /products/42 and open **Response → Body**. Find Ocean mug and price 
 
 ## 5. See the captured bytes
 
-Choose **Raw** to check the captured representation. Use **Preview** for supported formats. If decoding fails, check Content-Encoding and the truncation indicator.
+Choose **Raw** to check the captured representation. Use **Headers → More views** for supported formats. If decoding fails, check Content-Encoding and the truncation indicator.
 
 ![See the captured bytes](../images/raw.png)
 

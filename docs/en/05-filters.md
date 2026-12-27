@@ -6,7 +6,7 @@ Narrow the request list first. Search within the selected response when you need
 
 ## 1. Filter the list
 
-Type products into the filter beside **Requests**. Try a method or status code instead. Use **Version** for client-side HTTP versions. Before inspection a tunnel’s version is unknown.
+Type products into the filter beside **Requests**. Try a method or status code instead. Use **Version** for client-side HTTP versions. Before inspection a tunnel’s version is unknown. Use the down arrow beside the request count to jump to the latest request. **Reset columns** restores column widths. The trash button **Clear** removes the entire history, including hidden rows. To clear just the search, empty the filter box.
 
 ![Filter the list](../images/filter.png)
 

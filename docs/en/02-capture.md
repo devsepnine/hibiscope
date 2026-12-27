@@ -6,7 +6,7 @@ Use a test page you control. The .example addresses in these screenshots are ill
 
 ## 1. Start capture
 
-> Select **Start capture**. This changes the system proxy and can affect other apps. Inspect only authorized traffic. When the button reads **Stop capture**, check the address beside it. The example port may differ from yours.
+> Select the triangle in the upper right to **Start capture**. This changes the system proxy and can affect other apps. Inspect only authorized traffic. When the red square appears, check the address beside it. The example port may differ from yours.
 
 ![Start capture](../images/started.png)
 
@@ -24,9 +24,15 @@ Select a row. **Request** is on the left and **Response** is on the right. Drag 
 
 ## 4. Stop and restore the proxy
 
-Choose **Stop capture** and wait for the previous proxy settings to return. You can review the list while stopped. Clearing it, starting a new capture or quitting removes this session’s history.
+Select the red square to **Stop capture** and wait for the previous proxy settings to return. You can review the list while stopped. Clearing it, starting a new capture or quitting removes this session’s history.
 
 ![Stop and restore the proxy](../images/stopped.png)
+
+## 5. Show only the panels you need
+
+The three buttons beside **Advanced filters** toggle **Request**, **Response** and **All traffic**, from left to right. Hide **Request** to give the response more room. Select the same button to bring it back. The request list stays visible even with all three panels hidden.
+
+![Show only the panels you need](../images/panels.png)
 
 ---
 

@@ -2,7 +2,7 @@
 
 [English](../en/README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md)
 
-영어 화면은 예제 트래픽, 기기 상태와 가상 주소로 만들었습니다. 본인이 관리하는 테스트 서버를 사용하세요. 인증 정보와 개인 키를 공유하지 마세요.
+화면 예시는 HibiScope 0.1.0-beta.9의 영어 UI와 Light 테마를 사용합니다. 트래픽과 기기 상태, 주소는 가상입니다. 본인이 관리하는 테스트 서버를 사용하세요. 인증 정보와 개인 키를 공유하지 마세요.
 
 **[macOS · Homebrew · 권장](../../README.ko.md#install-macos)** · **[Windows · Scoop · 권장](../../README.ko.md#install-windows)** · [Linux](../../README.ko.md#install-linux) · [설치와 다운로드 검증](../../README.ko.md#verify)
 

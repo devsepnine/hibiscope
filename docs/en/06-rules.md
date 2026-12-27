@@ -12,7 +12,7 @@ Select a complete, uncompressed JSON response. Open **Response → JSON Tree** a
 
 ## 2. Identify the field
 
-Search for price. Check that the current value is 24. Right-click the item and select **Replace JSON field**. Confirm that you selected the response side.
+Search for price. Check that the current value is 24. Right-click the item and select **Replace field**. Confirm that you selected the response side.
 
 ![Identify the field](../images/tree-search.png)
 
@@ -30,13 +30,13 @@ Repeat the same GET. Check **Response → Body** for 19. If it stays 24, check t
 
 ## 5. Replace the entire response
 
-For a complete replacement use **Response → Edit response JSON**. Keep valid JSON and check status and Content-Type before saving. Disable conflicting rules for the same URL first.
+For a complete replacement use **Response → Edit JSON**. Keep valid JSON and check status and Content-Type before saving. Disable conflicting rules for the same URL first.
 
 ![Replace the entire response](../images/replace.png)
 
 ## 6. Change an outgoing body
 
-**Request → Edit request JSON** changes what reaches the server. Test only against a sandbox. For a basket POST, check productId and quantity before enabling the rule.
+**Request → Edit JSON** changes what reaches the server. Test only against a sandbox. For a basket POST, check productId and quantity before enabling the rule.
 
 ![Change an outgoing body](../images/request-json.png)
 
@@ -45,6 +45,12 @@ For a complete replacement use **Response → Edit response JSON**. Keep valid J
 > Field names like password or accessToken trigger a warning. Check values yourself because detection uses names only. **Cancel** returns to the editor. **Use this session only** discards changes when you switch profiles or quit, preserving the saved original. Choose **Save anyway** to keep changes after restart.
 
 ![Choose how long to keep a sensitive rule](../images/sensitive.png)
+
+## 8. Search both versions of one response
+
+Select **Field** in **Applied rules** to open **Response → JSON Diff**. If both versions were recorded, press **⌘F** on macOS or **Ctrl+F** on Windows or Linux and search for price. Use the arrows to move between 24 in **Original** and 19 in **Modified**. Close search and select **Changes only** to hide unchanged lines. Open **Full JSON Diff** to scroll continuously through a long document.
+
+![Search both versions of one response](../images/diff-search.png)
 
 ---
 

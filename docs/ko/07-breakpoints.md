@@ -6,7 +6,7 @@
 
 ## 1. 중단할 단계 고르기
 
-캡처 행을 선택하세요. 서버에 보내기 전에 멈추려면 Request 쪽, 클라이언트에 돌려주기 전에 멈추려면 Response 쪽 **Breakpoint**를 누릅니다. **Rules → Add rule**에서도 선택할 수 있습니다.
+캡처 행을 선택하세요. 서버에 보내기 전에 멈추려면 Request 쪽, 클라이언트에 돌려주기 전에 멈추려면 Response 쪽 **Break**를 누릅니다. **Rules → Add rule**에서도 선택할 수 있습니다.
 
 ![중단할 단계 고르기](../images/rules.png)
 

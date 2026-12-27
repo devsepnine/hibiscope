@@ -6,7 +6,7 @@
 
 ## 1. 停止する段階を選ぶ
 
-記録した行を選びます。サーバーへの送信前なら Request 側、クライアントに返す前なら Response 側の **Breakpoint** を押します。**Rules → Add rule** からも選べます。
+記録した行を選びます。サーバーへの送信前なら Request 側、クライアントに返す前なら Response 側の **Break** を押します。**Rules → Add rule** からも選べます。
 
 ![停止する段階を選ぶ](../images/rules.png)
 

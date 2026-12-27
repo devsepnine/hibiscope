@@ -21,7 +21,7 @@ HibiScope is a desktop HTTP and HTTPS debugging proxy. Capture a request, inspec
 
 </details>
 
-These English screenshots use simulated traffic, device states and example addresses. Use a test server you control. Never share credentials or private keys.
+Screenshots show HibiScope 0.1.0-beta.9 in English with the Light theme. Traffic, device states and addresses are simulated. Use a test server you control. Never share credentials or private keys.
 
 ## Installation
 
@@ -188,10 +188,10 @@ chmod u+x hibi_scope
 
 ## Capture your first request
 
-1. Select **Start capture**. The default proxy is `127.0.0.1:9900`. System proxy mode changes the current proxy settings.
+1. Select the triangle in the upper right to **Start capture**. The default proxy is `127.0.0.1:9900`. System proxy mode changes the current proxy settings.
 2. Open a new connection in a browser that uses the system proxy. Select a row under **Requests** to compare **Request** and **Response**. If a request is missing, check the browser’s proxy exceptions.
 3. HTTPS initially appears as a CONNECT tunnel. For a test host, select its CONNECT row and choose **Response → Enable only this domain**. Review the prompt before trusting the local development CA. Reload the page to see headers and the body. Apps that pin certificates may reject inspection.
-4. To clear all inspection rules, choose **Stop HTTPS inspection** while capture is active. Then choose **Stop capture** to restore the previous proxy settings. Stopping capture alone preserves the rules. To withdraw trust, remove the development CA from your trust store separately.
+4. To clear all inspection rules, choose **Stop HTTPS inspection** while capture is active. Then select the red square to **Stop capture** to restore the previous proxy settings. Stopping capture alone preserves the rules. To withdraw trust, remove the development CA from your trust store separately.
 
 ## Choose how long to keep a sensitive rule
 

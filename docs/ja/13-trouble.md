@@ -12,7 +12,7 @@
 
 ## 2. CONNECT だけ、または証明書エラー
 
-対象ドメイン、証明書の信頼設定、**HTTPS inspection exclusions** を確認します。除外設定が優先されます。検査を拒否するアプリは証明書ピンニングを維持し、対象を除外して再接続します。*.example.com に example.com 自体は含まれません。
+対象ドメイン、証明書の信頼設定、**HTTPS inspection exclusions** を確認します。除外設定が優先されます。検査を拒否するアプリは証明書ピンニングを維持し、対象を除外して再接続します。*.example.com に example.com 自体は含まれません。 開発サーバーの証明書の検証にはシステムが信頼する CA も使われます。別の CA が必要ならキャプチャを停止し、**Settings → Upstream CA** に PEM ファイルを指定して再開します。
 
 ![CONNECT だけ、または証明書エラー](../images/exclude.png)
 

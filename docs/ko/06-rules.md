@@ -12,7 +12,7 @@
 
 ## 2. 바꿀 항목 찾기
 
-price로 검색하고 현재 값이 24인지 확인합니다. 항목을 우클릭해 **Replace JSON field**를 선택합니다. 응답 쪽 필드를 골랐는지 확인하세요.
+price로 검색하고 현재 값이 24인지 확인합니다. 항목을 우클릭해 **Replace field**를 선택합니다. 응답 쪽 필드를 골랐는지 확인하세요.
 
 ![바꿀 항목 찾기](../images/tree-search.png)
 
@@ -30,13 +30,13 @@ price로 검색하고 현재 값이 24인지 확인합니다. 항목을 우클�
 
 ## 5. 응답 전체 바꾸기
 
-전체 교체는 **Response → Edit response JSON**에서 합니다. 유효한 JSON을 입력하고 저장 전 상태 코드와 Content-Type을 확인하세요. 같은 URL에 겹치는 규칙은 먼저 끕니다.
+전체 교체는 **Response → Edit JSON**에서 합니다. 유효한 JSON을 입력하고 저장 전 상태 코드와 Content-Type을 확인하세요. 같은 URL에 겹치는 규칙은 먼저 끕니다.
 
 ![응답 전체 바꾸기](../images/replace.png)
 
 ## 6. 서버로 보내는 본문 바꾸기
 
-**Request → Edit request JSON**은 서버가 받는 데이터를 바꿉니다. 격리된 테스트 서버에서만 실습하세요. 장바구니 POST의 productId와 quantity를 확인한 뒤 규칙을 켜세요.
+**Request → Edit JSON**은 서버가 받는 데이터를 바꿉니다. 격리된 테스트 서버에서만 실습하세요. 장바구니 POST의 productId와 quantity를 확인한 뒤 규칙을 켜세요.
 
 ![서버로 보내는 본문 바꾸기](../images/request-json.png)
 
@@ -45,6 +45,12 @@ price로 검색하고 현재 값이 24인지 확인합니다. 항목을 우클�
 > password나 accessToken 같은 필드명이 있으면 확인 창이 뜹니다. 이름만 검사하므로 값도 직접 확인하세요. **Cancel**은 편집기로 돌아갑니다. **Use this session only**를 선택하면 프로필을 바꾸거나 앱을 종료할 때 변경이 사라지고 저장된 원본은 유지됩니다. 다시 실행해도 남기려면 **Save anyway**를 선택하세요.
 
 ![민감한 값이 있는 규칙 저장하기](../images/sensitive.png)
+
+## 8. 한 응답에서 변경 전후 검색하기
+
+**Applied rules** 열에서 **Field**를 눌러 **Response → JSON Diff**를 여세요. 변경 전후 문서가 기록된 경우 macOS에서는 **⌘F**, Windows와 Linux에서는 **Ctrl+F**로 price를 검색합니다. 화살표로 **Original**의 24와 **Modified**의 19를 오갈 수 있습니다. 검색을 닫고 **Changes only**를 켜면 바뀐 줄만 남습니다. **Full JSON Diff**에서는 긴 문서도 아래로 계속 스크롤해 읽을 수 있습니다.
+
+![한 응답에서 변경 전후 검색하기](../images/diff-search.png)
 
 ---
 
